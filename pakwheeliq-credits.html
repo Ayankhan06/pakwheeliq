@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Credits & Payment — PakWheelIQ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg:#090909; --bg2:#0F0F10; --bg3:#141415; --bg4:#1c1c1d;
+      --acc:#E8920A; --border:rgba(255,255,255,0.08); --border-acc:rgba(232,146,10,0.32);
+      --text:#F0EFE9; --text2:#7A7870; --text3:#4A4945;
+      --green:#1FA06B; --green-bg:rgba(31,160,107,0.12); --green-border:rgba(31,160,107,0.25);
+      --red:#E24B4A; --red-bg:rgba(226,75,74,0.10); --red-border:rgba(226,75,74,0.25);
+      --amber-bg:rgba(232,146,10,0.10);
+      --jazz:#7B2D8B; --jazz-bg:rgba(123,45,139,0.12); --jazz-border:rgba(123,45,139,0.3);
+      --easy:#00A650; --easy-bg:rgba(0,166,80,0.10); --easy-border:rgba(0,166,80,0.28);
+    }
+    html{scroll-behavior:smooth;}
+    body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-size:16px;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+    ::-webkit-scrollbar{width:3px;} ::-webkit-scrollbar-track{background:var(--bg);} ::-webkit-scrollbar-thumb{background:var(--acc);border-radius:2px;}
+    nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:0 2.5rem;height:64px;display:flex;align-items:center;justify-content:space-between;background:rgba(9,9,9,0.94);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);}
+    .logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
+    .logo-mark{width:32px;height:32px;background:var(--acc);border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:13px;color:#090909;}
+    .logo-word{font-family:'Syne',sans-serif;font-weight:700;font-size:17px;color:var(--text);letter-spacing:-0.3px;}
+    .logo-word em{font-style:normal;color:var(--acc);}
+    .nav-links{display:flex;gap:1.5rem;list-style:none;}
+    .nav-links a{color:var(--text2);text-decoration:none;font-size:14px;transition:color .2s;}
+    .nav-links a:hover{color:var(--text);} .nav-links a.on{color:var(--acc);}
+    @media(max-width:640px){.nav-links{display:none;}nav{padding:0 1.25rem;}}
+    .page{max-width:1080px;margin:0 auto;padding:96px 2rem 5rem;}
+    .page-top{display:grid;grid-template-columns:1fr 360px;gap:3rem;align-items:start;}
+    @media(max-width:900px){.page-top{grid-template-columns:1fr;}}
+    .eyebrow{font-size:11px;font-weight:500;color:var(--acc);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.5rem;}
+    .page-title{font-family:'Syne',sans-serif;font-size:clamp(28px,4.5vw,50px);font-weight:800;letter-spacing:-.03em;line-height:1.05;margin-bottom:.75rem;}
+    .page-title em{font-style:normal;color:var(--acc);}
+    .page-sub{font-size:15px;color:var(--text2);max-width:480px;line-height:1.75;margin-bottom:2.5rem;}
+    .balance-card{background:var(--bg2);border:1px solid var(--border);border-radius:18px;padding:1.5rem;margin-bottom:2rem;position:relative;overflow:hidden;}
+    .balance-card::before{content:'';position:absolute;top:-30px;right:-30px;width:120px;height:120px;background:radial-gradient(circle,rgba(232,146,10,.08) 0%,transparent 70%);border-radius:50%;}
+    .balance-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem;flex-wrap:wrap;gap:.75rem;}
+    .balance-label{font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.07em;color:var(--text2);}
+    .balance-plan-badge{background:var(--bg3);border:1px solid var(--border);border-radius:100px;font-size:12px;color:var(--text2);padding:3px 10px;}
+    .balance-num{font-family:'Syne',sans-serif;font-size:56px;font-weight:800;color:var(--text);letter-spacing:-.04em;line-height:1;}
+    .balance-unit{font-size:18px;color:var(--text2);font-weight:400;margin-left:4px;}
+    .balance-bar-wrap{height:6px;background:var(--bg3);border-radius:100px;margin:1rem 0 .5rem;overflow:hidden;}
+    .balance-bar{height:100%;border-radius:100px;background:var(--acc);transition:width 1s ease;}
+    .balance-hint{font-size:12px;color:var(--text3);display:flex;justify-content:space-between;}
+    .usage-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:1.25rem;}
+    .usage-item{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:.65rem .75rem;}
+    .usage-num{font-family:'Syne',sans-serif;font-size:20px;font-weight:700;color:var(--text);}
+    .usage-label{font-size:11px;color:var(--text2);margin-top:2px;}
+    .packs-title{font-family:'Syne',sans-serif;font-size:20px;font-weight:700;color:var(--text);margin-bottom:1rem;letter-spacing:-.01em;}
+    .packs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:1.75rem;}
+    @media(max-width:640px){.packs-grid{grid-template-columns:1fr;}.usage-grid{grid-template-columns:1fr 1fr;}}
+    .pack-card{background:var(--bg2);border:1.5px solid var(--border);border-radius:16px;padding:1.25rem;cursor:pointer;transition:all .25s;position:relative;}
+    .pack-card:hover{border-color:rgba(255,255,255,.14);transform:translateY(-3px);}
+    .pack-card.selected{border-color:var(--acc);background:var(--amber-bg);transform:translateY(-3px);box-shadow:0 0 0 1px var(--border-acc),0 12px 36px rgba(232,146,10,.14);}
+    .pack-popular{position:absolute;top:-1px;left:50%;transform:translateX(-50%);background:var(--acc);color:#090909;font-size:10px;font-weight:700;padding:2px 10px;border-radius:0 0 7px 7px;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;}
+    .pack-icon{font-size:26px;margin-bottom:.6rem;}
+    .pack-name{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:var(--text);margin-bottom:.2rem;}
+    .pack-price{font-family:'Syne',sans-serif;font-size:26px;font-weight:800;color:var(--acc);letter-spacing:-.02em;line-height:1;margin-bottom:.15rem;}
+    .pack-price sub{font-size:12px;color:var(--text2);font-weight:400;vertical-align:baseline;margin-left:2px;}
+    .pack-desc{font-size:12px;color:var(--text2);line-height:1.55;margin-top:.4rem;}
+    .pack-items{list-style:none;margin-top:.75rem;display:flex;flex-direction:column;gap:5px;}
+    .pack-items li{font-size:12px;color:var(--text2);display:flex;align-items:center;gap:7px;}
+    .pack-check{color:var(--green);font-size:12px;flex-shrink:0;}
+    .pack-sel-ring{position:absolute;top:12px;right:12px;width:18px;height:18px;border-radius:50%;border:1.5px solid var(--text3);transition:all .2s;}
+    .pack-card.selected .pack-sel-ring{background:var(--acc);border-color:var(--acc);}
+    .pack-card.selected .pack-sel-ring::after{content:'✓';display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#090909;width:100%;height:100%;}
+    .history-title{font-family:'Syne',sans-serif;font-size:18px;font-weight:700;color:var(--text);margin-bottom:1rem;}
+    .history-table{background:var(--bg2);border:1px solid var(--border);border-radius:14px;overflow:hidden;}
+    .history-row{display:grid;grid-template-columns:36px 1fr auto auto;gap:12px;align-items:center;padding:.85rem 1.1rem;border-bottom:1px solid var(--border);font-size:13px;}
+    .history-row:last-child{border-bottom:none;}
+    .history-row.header{font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:var(--text3);padding:.6rem 1.1rem;background:var(--bg3);}
+    .hico{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;}
+    .hdesc{color:var(--text2);line-height:1.4;} .hdesc strong{color:var(--text);font-weight:500;display:block;}
+    .hamount{font-family:'Syne',sans-serif;font-size:14px;font-weight:600;text-align:right;}
+    .hamount.plus{color:var(--green);} .hamount.minus{color:var(--red);}
+    .hdate{font-size:11px;color:var(--text3);text-align:right;}
+    .checkout-sticky{position:sticky;top:84px;}
+    .checkout-card{background:var(--bg2);border:1px solid var(--border);border-radius:18px;padding:1.5rem;}
+    .checkout-title{font-family:'Syne',sans-serif;font-size:18px;font-weight:700;color:var(--text);margin-bottom:1.25rem;letter-spacing:-.01em;}
+    .order-summary{background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:1rem;margin-bottom:1.25rem;}
+    .order-row{display:flex;justify-content:space-between;align-items:center;font-size:13px;padding:.3rem 0;}
+    .order-row.total{border-top:1px solid var(--border);margin-top:.5rem;padding-top:.75rem;}
+    .order-label{color:var(--text2);} .order-val{color:var(--text);font-weight:500;}
+    .order-val.big{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--acc);letter-spacing:-.02em;}
+    .order-empty{text-align:center;padding:1rem;font-size:13px;color:var(--text3);}
+    .pm-label{font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.07em;color:var(--text2);margin-bottom:.75rem;}
+    .pm-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:1.25rem;}
+    .pm-btn{padding:.85rem .5rem;border-radius:12px;border:1.5px solid var(--border);background:var(--bg3);cursor:pointer;transition:all .25s;display:flex;flex-direction:column;align-items:center;gap:6px;font-family:'DM Sans',sans-serif;}
+    .pm-btn:hover{border-color:rgba(255,255,255,.16);background:var(--bg4);}
+    .pm-btn.sel-jazz{border-color:var(--jazz-border);background:var(--jazz-bg);}
+    .pm-btn.sel-easy{border-color:var(--easy-border);background:var(--easy-bg);}
+    .pm-btn.sel-card{border-color:var(--border-acc);background:var(--amber-bg);}
+    .pm-logo{font-size:22px;} .pm-name{font-size:12px;font-weight:600;}
+    .pm-name.jazz{color:#B87ACC;} .pm-name.easy{color:#52C88A;} .pm-name.card{color:var(--acc);} .pm-name.bank{color:var(--text2);}
+    .pm-sub{font-size:10px;color:var(--text3);}
+    .pf{display:none;margin-bottom:1rem;} .pf.show{display:block;}
+    .field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px;}
+    .field label{font-size:11px;font-weight:500;color:var(--text2);text-transform:uppercase;letter-spacing:.05em;}
+    .field input,.field select{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:10px 14px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:14px;outline:none;transition:border-color .2s;width:100%;}
+    .field input:focus,.field select:focus{border-color:var(--border-acc);}
+    .field input::placeholder{color:var(--text3);}
+    .field select option{background:#1a1a1b;}
+    .field-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+    .otp-wrap{display:flex;gap:8px;justify-content:center;margin:1rem 0;}
+    .otp-digit{width:44px;height:52px;background:var(--bg3);border:1px solid var(--border);border-radius:10px;font-family:'Syne',sans-serif;font-size:22px;font-weight:700;color:var(--text);text-align:center;outline:none;transition:border-color .2s;}
+    .otp-digit:focus{border-color:var(--border-acc);}
+    .sec-badges{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:1.1rem;}
+    .sec-badge{display:flex;align-items:center;gap:4px;background:var(--bg3);border:1px solid var(--border);border-radius:100px;padding:3px 9px;font-size:11px;color:var(--text3);}
+    .pay-btn{width:100%;padding:14px;background:var(--acc);color:#090909;border:none;border-radius:11px;font-family:'Syne',sans-serif;font-size:16px;font-weight:800;cursor:pointer;transition:all .22s;letter-spacing:-.01em;display:flex;align-items:center;justify-content:center;gap:8px;}
+    .pay-btn:hover:not(:disabled){background:#FF9F1A;transform:translateY(-2px);box-shadow:0 10px 28px rgba(232,146,10,.4);}
+    .pay-btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none;}
+    .pay-btn.processing{animation:payPulse 1.2s ease infinite;}
+    @keyframes payPulse{0%,100%{opacity:1}50%{opacity:.7}}
+    .success-state{display:none;text-align:center;padding:1.5rem 1rem;}
+    .success-state.show{display:block;}
+    .success-icon{font-size:52px;margin-bottom:1rem;animation:popIn .4s cubic-bezier(.175,.885,.32,1.275);}
+    @keyframes popIn{from{transform:scale(0)}to{transform:scale(1)}}
+    .success-title{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--text);margin-bottom:.4rem;}
+    .success-sub{font-size:14px;color:var(--text2);line-height:1.65;}
+    .success-credits{font-family:'Syne',sans-serif;font-size:38px;font-weight:800;color:var(--acc);margin:1rem 0 .3rem;letter-spacing:-.03em;}
+    .success-credit-label{font-size:13px;color:var(--text2);}
+    .success-btn{display:block;width:100%;margin-top:1.5rem;padding:12px;background:var(--bg3);border:1px solid var(--border);border-radius:10px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:14px;cursor:pointer;transition:all .2s;text-decoration:none;text-align:center;}
+    .success-btn:hover{border-color:rgba(255,255,255,.18);background:var(--bg4);}
+    .info-box{background:rgba(55,138,221,.08);border:1px solid rgba(55,138,221,.2);border-radius:9px;padding:.7rem .9rem;font-size:12px;color:#85B7EB;line-height:1.6;margin-bottom:12px;}
+    .warn-box{background:var(--amber-bg);border:1px solid var(--border-acc);border-radius:9px;padding:.7rem .9rem;font-size:12px;color:#EF9F27;line-height:1.6;margin-bottom:12px;}
+    .fu{opacity:0;transform:translateY(20px);transition:opacity .55s ease,transform .55s ease;}
+    .fu.in{opacity:1;transform:translateY(0);}
+  </style>
+</head>
+<body>
+
+<nav id="mainNav"></nav>
+
+<div class="page">
+  <div class="page-top">
+    <div>
+      <div class="eyebrow fu">Credits & Billing</div>
+      <h1 class="page-title fu">Top up.<br><em>Stay sharp.</em></h1>
+      <p class="page-sub fu">Credits power AI analyses, comparisons, and chat. Simple packs, no subscription. Pay with JazzCash, EasyPaisa, or card.</p>
+
+      <!-- BALANCE CARD -->
+      <div class="balance-card fu">
+        <div class="balance-top">
+          <div class="balance-label">Your balance</div>
+          <div class="balance-plan-badge" id="planBadge">Free tier</div>
+        </div>
+        <div><span class="balance-num" id="balanceNum">3</span><span class="balance-unit">credits remaining</span></div>
+        <div class="balance-bar-wrap"><div class="balance-bar" id="balanceBar" style="width:30%;"></div></div>
+        <div class="balance-hint"><span>0</span><span>10 (Free limit)</span></div>
+        <div class="usage-grid">
+          <div class="usage-item"><div class="usage-num" id="usageAnalyse" style="color:var(--red);">0</div><div class="usage-label">Analyses used</div></div>
+          <div class="usage-item"><div class="usage-num" id="usageCompare" style="color:var(--acc);">0</div><div class="usage-label">Compares used</div></div>
+          <div class="usage-item"><div class="usage-num" id="usageChat" style="color:var(--green);">0</div><div class="usage-label">AI messages</div></div>
+        </div>
+      </div>
+
+      <div class="packs-title fu">Choose a credit pack</div>
+      <div class="packs-grid fu">
+        <div class="pack-card" id="pack-analyse" onclick="selectPack(this,'analyse')">
+          <div class="pack-sel-ring"></div>
+          <div class="pack-icon">🧠</div>
+          <div class="pack-name">Analyse Pack</div>
+          <div class="pack-price">Rs.&nbsp;500<sub>/ 5 credits</sub></div>
+          <div class="pack-desc">For active buyers shortlisting options</div>
+          <ul class="pack-items">
+            <li><span class="pack-check">✓</span>5 AI car analyses</li>
+            <li><span class="pack-check">✓</span>Or 5 side-by-side compares</li>
+            <li><span class="pack-check">✓</span>Full pros/cons + rank</li>
+            <li><span class="pack-check">✓</span>Credits never expire</li>
+          </ul>
+        </div>
+        <div class="pack-card" id="pack-chat" onclick="selectPack(this,'chat')">
+          <div class="pack-popular">Most popular</div>
+          <div class="pack-sel-ring"></div>
+          <div class="pack-icon">💬</div>
+          <div class="pack-name">Chat Pack</div>
+          <div class="pack-price">Rs.&nbsp;500<sub>/ 50 msgs</sub></div>
+          <div class="pack-desc">Ask AI anything about Pakistani market</div>
+          <ul class="pack-items">
+            <li><span class="pack-check">✓</span>50 AI chat messages</li>
+            <li><span class="pack-check">✓</span>Market trends & pricing</li>
+            <li><span class="pack-check">✓</span>Negotiation tips per model</li>
+            <li><span class="pack-check">✓</span>Works in all communities</li>
+          </ul>
+        </div>
+        <div class="pack-card" id="pack-bundle" onclick="selectPack(this,'bundle')">
+          <div class="pack-sel-ring"></div>
+          <div class="pack-icon">⚡</div>
+          <div class="pack-name">Bundle Pack</div>
+          <div class="pack-price">Rs.&nbsp;1,200<sub>/ best value</sub></div>
+          <div class="pack-desc">Save 20% — analyses + chat combined</div>
+          <ul class="pack-items">
+            <li><span class="pack-check">✓</span>15 AI analyses or compares</li>
+            <li><span class="pack-check">✓</span>100 AI chat messages</li>
+            <li><span class="pack-check">✓</span>Priority deal alerts (WhatsApp)</li>
+            <li><span class="pack-check">✓</span>Save Rs. 300 vs separate packs</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="history-title fu">Transaction history</div>
+      <div class="history-table fu">
+        <div class="history-row header"><div></div><div>Description</div><div>Credits</div><div>Date</div></div>
+        <div id="historyBody"></div>
+      </div>
+    </div>
+
+    <!-- CHECKOUT -->
+    <div class="checkout-sticky">
+      <div class="checkout-card" id="checkoutCard">
+        <div id="checkoutForm">
+          <div class="checkout-title">Complete your order</div>
+          <div class="order-summary" id="orderSummary">
+            <div class="order-empty" id="orderEmpty">← Select a pack to continue</div>
+            <div id="orderDetails" style="display:none;">
+              <div class="order-row"><span class="order-label" id="oPackName">—</span><span class="order-val" id="oPackCredits">—</span></div>
+              <div class="order-row"><span class="order-label">Platform fee</span><span class="order-val">Rs. 0</span></div>
+              <div class="order-row total"><span class="order-label" style="font-weight:500;color:var(--text);">Total due</span><span class="order-val big" id="oTotal">—</span></div>
+            </div>
+          </div>
+          <div class="pm-label">Payment method</div>
+          <div class="pm-grid">
+            <button class="pm-btn" id="pm-jazz"  onclick="selectPM('jazz')"><div class="pm-logo">💜</div><div class="pm-name jazz">JazzCash</div><div class="pm-sub">Mobile wallet</div></button>
+            <button class="pm-btn" id="pm-easy"  onclick="selectPM('easy')"><div class="pm-logo">💚</div><div class="pm-name easy">EasyPaisa</div><div class="pm-sub">Mobile wallet</div></button>
+            <button class="pm-btn" id="pm-card"  onclick="selectPM('card')"><div class="pm-logo">💳</div><div class="pm-name card">Debit / Credit</div><div class="pm-sub">Visa / Mastercard</div></button>
+            <button class="pm-btn" id="pm-bank"  onclick="selectPM('bank')"><div class="pm-logo">🏦</div><div class="pm-name bank">Bank Transfer</div><div class="pm-sub">IBFT / online</div></button>
+          </div>
+          <!-- JazzCash -->
+          <div class="pf" id="pf-jazz">
+            <div class="info-box">A payment request is sent to your JazzCash number. Confirm with your MPIN.</div>
+            <div class="field"><label>JazzCash number</label><input type="tel" id="jazz-num" placeholder="03XX-XXXXXXX" maxlength="12" oninput="fmtPhone(this)"></div>
+            <div class="field"><label>MPIN</label><input type="password" id="jazz-pin" placeholder="4-digit MPIN" maxlength="4"></div>
+          </div>
+          <!-- EasyPaisa -->
+          <div class="pf" id="pf-easy">
+            <div class="info-box">Enter your EasyPaisa number to receive an OTP.</div>
+            <div class="field"><label>EasyPaisa number</label><input type="tel" id="easy-num" placeholder="03XX-XXXXXXX" maxlength="12" oninput="fmtPhone(this)"></div>
+            <div id="otpSec" style="display:none;">
+              <div style="font-size:13px;color:var(--text2);margin-bottom:.75rem;text-align:center;">OTP sent to <span id="otpMask" style="color:var(--text);font-weight:500;"></span></div>
+              <div class="otp-wrap">
+                <input class="otp-digit" maxlength="1" id="otp0" oninput="otpNext(this,0)">
+                <input class="otp-digit" maxlength="1" id="otp1" oninput="otpNext(this,1)">
+                <input class="otp-digit" maxlength="1" id="otp2" oninput="otpNext(this,2)">
+                <input class="otp-digit" maxlength="1" id="otp3" oninput="otpNext(this,3)">
+                <input class="otp-digit" maxlength="1" id="otp4" oninput="otpNext(this,4)">
+                <input class="otp-digit" maxlength="1" id="otp5" oninput="otpNext(this,5)">
+              </div>
+            </div>
+            <div id="easyOTPBtn"><button style="width:100%;padding:11px;background:var(--easy);color:#fff;border:none;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;cursor:pointer;" onclick="sendOTP()">Send OTP →</button></div>
+          </div>
+          <!-- Card -->
+          <div class="pf" id="pf-card">
+            <div class="field"><label>Card number</label><input type="text" id="card-num" placeholder="1234 5678 9012 3456" maxlength="19" oninput="fmtCard(this)"></div>
+            <div class="field"><label>Cardholder name</label><input type="text" id="card-name" placeholder="Muhammad Ali Khan"></div>
+            <div class="field-row">
+              <div class="field"><label>Expiry</label><input type="text" id="card-exp" placeholder="MM/YY" maxlength="5" oninput="fmtExp(this)"></div>
+              <div class="field"><label>CVV</label><input type="password" id="card-cvv" placeholder="•••" maxlength="3"></div>
+            </div>
+            <div class="warn-box">🔒 Processed via HBL PayConnect. PakWheelIQ never stores card data.</div>
+          </div>
+          <!-- Bank -->
+          <div class="pf" id="pf-bank">
+            <div style="background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:1rem;margin-bottom:12px;font-size:13px;">
+              <div style="display:flex;justify-content:space-between;padding:.35rem 0;border-bottom:1px solid var(--border);"><span style="color:var(--text2);">Bank</span><span style="color:var(--text);font-weight:500;">HBL</span></div>
+              <div style="display:flex;justify-content:space-between;padding:.35rem 0;border-bottom:1px solid var(--border);"><span style="color:var(--text2);">Account title</span><span style="color:var(--text);font-weight:500;">PakWheelIQ Pvt Ltd</span></div>
+              <div style="display:flex;justify-content:space-between;padding:.35rem 0;"><span style="color:var(--text2);">IBAN</span><span style="color:var(--text);font-weight:500;font-size:11px;">PK36HABB0092799370010017</span></div>
+            </div>
+            <div class="field"><label>Transaction reference</label><input type="text" id="bank-tid" placeholder="e.g. TRN20251104XXXXX"></div>
+            <div class="info-box">Credits added manually within 2 hours (9am–6pm PKT).</div>
+          </div>
+          <div class="sec-badges">
+            <div class="sec-badge">🔒 SSL</div>
+            <div class="sec-badge">🛡️ PCI-DSS</div>
+            <div class="sec-badge">🇵🇰 PKT</div>
+          </div>
+          <button class="pay-btn" id="payBtn" onclick="processPayment()" disabled>
+            <span id="payBtnText">Select a pack first</span>
+          </button>
+        </div>
+        <div class="success-state" id="successState">
+          <div class="success-icon">🎉</div>
+          <div class="success-title">Payment confirmed!</div>
+          <div class="success-sub">Credits added to your account instantly.</div>
+          <div class="success-credits" id="successCreditsNum">+5</div>
+          <div class="success-credit-label">credits added · New balance: <span id="newBalance">8</span></div>
+          <a href="pakwheeliq-analyse.html" class="success-btn">Start analysing cars →</a>
+          <a href="pakwheeliq-landing.html" class="success-btn" style="margin-top:6px;">Back to home</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="pakwheeliq-app.js"></script>
+<script>
+PWApp.init('credits');
+
+const PACKS = {
+  analyse:{ name:'Analyse Pack', creditsLabel:'5 analyses / compares', price:'Rs. 500', amount:500, newCredits:5  },
+  chat:   { name:'Chat Pack',    creditsLabel:'50 AI messages',         price:'Rs. 500', amount:500, newCredits:50 },
+  bundle: { name:'Bundle Pack',  creditsLabel:'15 analyses + 100 msgs', price:'Rs. 1,200',amount:1200,newCredits:65},
+};
+let selPack=null, selPM=null, otpReady=false;
+
+// Page-level state sync
+function onCreditsChanged() { syncBalance(); }
+
+function syncBalance() {
+  const s = PWApp.State;
+  document.getElementById('balanceNum').textContent = s.credits();
+  document.getElementById('balanceBar').style.width = Math.min(100,(s.credits()/20)*100)+'%';
+  const u = s.usage();
+  document.getElementById('usageAnalyse').textContent = u.analyses;
+  document.getElementById('usageCompare').textContent = u.compares;
+  document.getElementById('usageChat').textContent    = u.aiMessages;
+  renderHistory();
+}
+function renderHistory() {
+  const body = document.getElementById('historyBody');
+  body.innerHTML = '';
+  const txns = PWApp.State.transactions().slice(0,10);
+  if (!txns.length) {
+    body.innerHTML = '<div class="history-row"><div></div><div class="hdesc" style="color:var(--text3);">No transactions yet</div><div></div><div></div></div>';
+    return;
+  }
+  txns.forEach(t => {
+    const row = document.createElement('div');
+    row.className = 'history-row';
+    const bgColor = t.delta > 0 ? 'var(--green-bg)' : 'var(--red-bg)';
+    row.innerHTML = `
+      <div class="hico" style="background:${bgColor};">${t.icon}</div>
+      <div class="hdesc"><strong>${t.title}</strong>${t.desc}</div>
+      <div class="hamount ${t.delta>0?'plus':'minus'}">${t.delta>0?'+':''}${t.delta}</div>
+      <div class="hdate">${t.date}</div>`;
+    body.appendChild(row);
+  });
+}
+
+syncBalance();
+
+function selectPack(el, id) {
+  document.querySelectorAll('.pack-card').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected'); selPack = id;
+  const p = PACKS[id];
+  document.getElementById('orderEmpty').style.display = 'none';
+  document.getElementById('orderDetails').style.display = '';
+  document.getElementById('oPackName').textContent    = p.name;
+  document.getElementById('oPackCredits').textContent = p.creditsLabel;
+  document.getElementById('oTotal').textContent       = p.price;
+  updatePayBtn();
+  PWApp.toast('✓ ' + p.name + ' selected');
+}
+function selectPM(pm) {
+  selPM = pm;
+  ['jazz','easy','card','bank'].forEach(m => {
+    document.getElementById('pm-'+m).className='pm-btn';
+    document.getElementById('pf-'+m).classList.remove('show');
+  });
+  document.getElementById('pm-'+pm).classList.add('sel-'+pm);
+  document.getElementById('pf-'+pm).classList.add('show');
+  updatePayBtn();
+}
+function updatePayBtn() {
+  const btn=document.getElementById('payBtn'), txt=document.getElementById('payBtnText');
+  if (!selPack){btn.disabled=true;txt.textContent='Select a pack first';return;}
+  if (!selPM){btn.disabled=true;txt.textContent='Select payment method';return;}
+  if (selPM==='easy'&&!otpReady){btn.disabled=true;txt.textContent='Verify OTP first';return;}
+  btn.disabled=false;
+  txt.textContent = selPM==='bank' ? 'Submit transfer reference' : 'Pay '+PACKS[selPack].price+' →';
+}
+function sendOTP() {
+  const num = document.getElementById('easy-num').value.replace(/[^0-9]/g,'');
+  if(num.length<10){PWApp.toast('Enter a valid number','red');return;}
+  document.getElementById('otpMask').textContent='0'+num.substring(1,3)+'X-XXXX'+num.slice(-3);
+  document.getElementById('otpSec').style.display='';
+  document.getElementById('easyOTPBtn').style.display='none';
+  PWApp.toast('OTP sent to your EasyPaisa number','green');
+  setTimeout(()=>{
+    ['1','2','3','4','5','6'].forEach((d,i)=>setTimeout(()=>{document.getElementById('otp'+i).value=d;},i*80));
+    setTimeout(()=>{otpReady=true;updatePayBtn();PWApp.toast('✓ OTP verified','green');},600);
+  },1800);
+}
+function otpNext(inp,idx){
+  if(inp.value.length===1&&idx<5)document.getElementById('otp'+(idx+1)).focus();
+  if([0,1,2,3,4,5].every(i=>document.getElementById('otp'+i).value.length===1)){otpReady=true;updatePayBtn();}
+}
+function processPayment() {
+  if(!selPack||!selPM)return;
+  if(selPM==='bank'){const tid=document.getElementById('bank-tid').value.trim();if(!tid){PWApp.toast('Enter your transaction reference','red');return;}PWApp.toast('Transfer reference submitted — credits pending review');return;}
+  if(selPM==='jazz'){
+    const num=document.getElementById('jazz-num').value.replace(/[^0-9]/g,'');
+    const pin=document.getElementById('jazz-pin').value;
+    if(num.length<10){PWApp.toast('Enter a valid JazzCash number','red');return;}
+    if(pin.length<4){PWApp.toast('Enter your 4-digit MPIN','red');return;}
+  }
+  if(selPM==='card'){
+    const num=document.getElementById('card-num').value.replace(/\s/g,'');
+    const name=document.getElementById('card-name').value.trim();
+    const exp=document.getElementById('card-exp').value;
+    const cvv=document.getElementById('card-cvv').value;
+    if(num.length<16){PWApp.toast('Enter a valid card number','red');return;}
+    if(!name){PWApp.toast('Enter cardholder name','red');return;}
+    if(exp.length<5){PWApp.toast('Enter expiry date','red');return;}
+    if(cvv.length<3){PWApp.toast('Enter CVV','red');return;}
+  }
+  const btn=document.getElementById('payBtn');
+  btn.disabled=true; btn.classList.add('processing');
+  document.getElementById('payBtnText').textContent='Processing payment…';
+  setTimeout(()=>{
+    btn.classList.remove('processing');
+    showSuccess();
+  },2200+Math.random()*600);
+}
+function showSuccess() {
+  const p=PACKS[selPack];
+  const pmNames={jazz:'JazzCash',easy:'EasyPaisa',card:'Debit/Credit card',bank:'Bank Transfer'};
+  PWApp.Actions.addCredits(p.newCredits, p.name, pmNames[selPM]||selPM);
+  document.getElementById('successCreditsNum').textContent='+'+p.newCredits;
+  document.getElementById('newBalance').textContent=PWApp.State.credits();
+  document.getElementById('checkoutForm').style.display='none';
+  const ss=document.getElementById('successState');ss.classList.add('show');ss.style.display='block';
+  syncBalance();
+  PWApp.toast('🎉 Payment confirmed! '+p.newCredits+' credits added.','green');
+}
+function fmtPhone(inp){let v=inp.value.replace(/[^0-9]/g,'');if(v.length>4)v=v.substring(0,4)+'-'+v.substring(4);inp.value=v.substring(0,12);}
+function fmtCard(inp){let v=inp.value.replace(/\D/g,'');v=v.match(/.{1,4}/g)?.join(' ')||v;inp.value=v.substring(0,19);}
+function fmtExp(inp){let v=inp.value.replace(/\D/g,'');if(v.length>=2)v=v.substring(0,2)+'/'+v.substring(2);inp.value=v.substring(0,5);}
+
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');obs.unobserve(e.target);}});},{threshold:.06});
+document.querySelectorAll('.fu').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>

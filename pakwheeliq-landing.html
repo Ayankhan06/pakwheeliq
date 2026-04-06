@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>PakWheelIQ — Pakistan's Smartest Car Market</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{--bg:#090909;--bg2:#0F0F10;--bg3:#141415;--acc:#E8920A;--b:rgba(255,255,255,.08);--bacc:rgba(232,146,10,.3);--t:#F0EFE9;--t2:#7A7870;--t3:#4A4945;--green:#1FA06B;--gbg:rgba(31,160,107,.12);--rbg:rgba(226,75,74,.1);--abg:rgba(232,146,10,.1)}
+    html{scroll-behavior:smooth}
+    body{background:var(--bg);color:var(--t);font-family:'DM Sans',sans-serif;font-size:16px;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+    ::-webkit-scrollbar{width:3px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--acc);border-radius:2px}
+    /* hero */
+    .hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8rem 2rem 5rem;text-align:center;position:relative;overflow:hidden}
+    .hero::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,.055) 1px,transparent 1px);background-size:32px 32px;mask-image:radial-gradient(ellipse 80% 65% at 50% 50%,black 30%,transparent 100%);-webkit-mask-image:radial-gradient(ellipse 80% 65% at 50% 50%,black 30%,transparent 100%)}
+    .hero-glow{position:absolute;width:700px;height:350px;background:radial-gradient(ellipse,rgba(232,146,10,.13) 0%,transparent 70%);top:35%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
+    .eyebrow-pill{display:inline-flex;align-items:center;gap:8px;background:var(--abg);border:1px solid var(--bacc);border-radius:100px;padding:5px 14px 5px 8px;font-size:12px;font-weight:500;color:var(--acc);margin-bottom:2rem;position:relative;z-index:1;opacity:0;animation:fadeUp .5s ease forwards .15s}
+    .ep-dot{width:6px;height:6px;background:var(--acc);border-radius:50%;animation:blink 2s ease infinite}
+    @keyframes blink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.75)}}
+    .hero-headline{font-family:'Syne',sans-serif;font-size:clamp(46px,8vw,96px);font-weight:800;line-height:1;letter-spacing:-.035em;color:var(--t);margin-bottom:1.5rem;position:relative;z-index:1;max-width:860px}
+    .hero-headline .acc{color:var(--acc)}
+    .hw{display:inline-block;opacity:0;transform:translateY(28px);animation:fadeUp .5s ease forwards}
+    .hero-sub{font-size:clamp(15px,2vw,18px);color:var(--t2);max-width:500px;margin:0 auto .75rem;font-weight:300;line-height:1.7;position:relative;z-index:1;opacity:0;animation:fadeUp .5s ease forwards .6s}
+    .hero-urdu{font-size:13px;color:var(--t3);margin-bottom:2.5rem;position:relative;z-index:1;opacity:0;animation:fadeUp .5s ease forwards .75s}
+    .hero-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;position:relative;z-index:1;opacity:0;animation:fadeUp .5s ease forwards .85s}
+    .btn-p{background:var(--acc);color:#090909;border:none;padding:14px 28px;border-radius:10px;font-family:'DM Sans',sans-serif;font-size:15px;font-weight:500;cursor:pointer;transition:all .2s;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+    .btn-p:hover{background:#FF9F1A;transform:translateY(-2px);box-shadow:0 10px 28px rgba(232,146,10,.35)}
+    .btn-g{background:transparent;color:var(--t);border:1px solid var(--b);padding:14px 28px;border-radius:10px;font-family:'DM Sans',sans-serif;font-size:15px;cursor:pointer;transition:all .2s;text-decoration:none}
+    .btn-g:hover{border-color:rgba(255,255,255,.2);background:rgba(255,255,255,.04)}
+    .hero-stats{display:flex;margin-top:4rem;border:1px solid var(--b);border-radius:14px;background:var(--bg2);overflow:hidden;position:relative;z-index:1;opacity:0;animation:fadeUp .5s ease forwards 1s}
+    .stat-i{padding:1.3rem 2.2rem;text-align:center;border-right:1px solid var(--b)}
+    .stat-i:last-child{border-right:none}
+    .stat-n{font-family:'Syne',sans-serif;font-size:30px;font-weight:700;color:var(--t);letter-spacing:-.02em;line-height:1}
+    .stat-n em{font-style:normal;color:var(--acc)}
+    .stat-l{font-size:12px;color:var(--t2);margin-top:5px}
+    /* marquee */
+    .mq-wrap{border-top:1px solid var(--b);border-bottom:1px solid var(--b);overflow:hidden;position:relative;padding:14px 0}
+    .mq-wrap::before,.mq-wrap::after{content:'';position:absolute;top:0;bottom:0;width:120px;z-index:2}
+    .mq-wrap::before{left:0;background:linear-gradient(to right,var(--bg),transparent)}
+    .mq-wrap::after{right:0;background:linear-gradient(to left,var(--bg),transparent)}
+    .mq-track{display:flex;width:max-content;animation:mq 30s linear infinite}
+    @keyframes mq{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+    .mi{display:flex;align-items:center;gap:10px;padding:0 2rem;font-size:13px;color:var(--t2);white-space:nowrap}
+    .mi strong{color:var(--t);font-weight:500}
+    /* sections */
+    .sw{max-width:1200px;margin:0 auto;padding:5.5rem 2rem}
+    .etag{font-size:11px;font-weight:500;color:var(--acc);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.6rem}
+    .stitle{font-family:'Syne',sans-serif;font-size:clamp(28px,4vw,46px);font-weight:700;letter-spacing:-.025em;color:var(--t);margin-bottom:.9rem;line-height:1.08}
+    .ssub{font-size:16px;color:var(--t2);max-width:460px;line-height:1.7}
+    /* deals */
+    .dh{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:2rem;flex-wrap:wrap;gap:1rem}
+    .fr{display:flex;gap:8px;flex-wrap:wrap}
+    .fb{padding:6px 14px;border-radius:100px;font-size:13px;cursor:pointer;transition:all .2s;border:1px solid var(--b);background:transparent;color:var(--t2);font-family:'DM Sans',sans-serif}
+    .fb.on{background:var(--abg);border-color:var(--bacc);color:var(--acc)}
+    .fb:hover:not(.on){border-color:rgba(255,255,255,.16);color:var(--t)}
+    .dg{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px}
+    .dc{background:var(--bg2);border:1px solid var(--b);border-radius:14px;padding:1.25rem;position:relative;cursor:pointer;transition:border-color .25s,transform .25s,box-shadow .25s;overflow:hidden}
+    .dc::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;border-radius:14px 0 0 14px}
+    .dc:hover{border-color:rgba(255,255,255,.14);transform:translateY(-4px);box-shadow:0 16px 48px rgba(0,0,0,.55)}
+    .dc.hot::before{background:#E24B4A}.dc.fair::before{background:var(--green)}.dc.over::before{background:var(--acc)}
+    .dt{display:flex;justify-content:space-between;align-items:center;margin-bottom:.75rem}
+    .badge{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:500;padding:3px 10px;border-radius:100px}
+    .badge.hot{background:var(--rbg);color:#F09595;border:1px solid rgba(226,75,74,.22)}
+    .badge.fair{background:var(--gbg);color:#5DCAA5;border:1px solid rgba(31,160,107,.22)}
+    .badge.over{background:var(--abg);color:var(--acc);border:1px solid var(--bacc)}
+    .sb{font-size:11px;color:var(--t3);background:var(--bg3);border:1px solid var(--b);padding:2px 8px;border-radius:4px}
+    .di{width:100%;height:140px;background:var(--bg3);border-radius:8px;margin-bottom:1rem;display:flex;align-items:center;justify-content:center;position:relative}
+    .di svg{opacity:.12}
+    .ic{position:absolute;bottom:8px;right:8px;background:rgba(9,9,9,.72);border:1px solid var(--b);border-radius:4px;font-size:10px;color:var(--t2);padding:2px 6px}
+    .dn{font-family:'Syne',sans-serif;font-size:16px;font-weight:600;color:var(--t);margin-bottom:.3rem}
+    .dsp{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:.75rem}
+    .sp{font-size:12px;color:var(--t2);background:var(--bg3);padding:2px 8px;border-radius:4px}
+    .dpr{display:flex;align-items:baseline;gap:8px;margin-bottom:.5rem}
+    .dprice{font-family:'Syne',sans-serif;font-size:24px;font-weight:700;color:var(--t);letter-spacing:-.02em}
+    .dpu{font-size:13px;color:var(--t2)}
+    .md{margin-left:auto;font-size:12px;font-weight:500;padding:2px 8px;border-radius:4px}
+    .md.below{background:var(--gbg);color:#5DCAA5}.md.above{background:var(--abg);color:var(--acc)}.md.flat{background:rgba(255,255,255,.05);color:var(--t2)}
+    .dm{display:flex;gap:14px;font-size:12px;color:var(--t2);padding-top:.75rem;border-top:1px solid var(--b);margin-top:.6rem}
+    .dai{background:var(--bg3);border:1px solid var(--b);border-radius:8px;padding:.6rem .75rem;font-size:12px;color:var(--t2);margin-top:.75rem;line-height:1.55}
+    .dai strong{color:var(--acc);font-weight:500}
+    .dab{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:.75rem;padding:8px;background:transparent;border:1px solid var(--b);border-radius:8px;color:var(--t2);font-size:12px;font-family:'DM Sans',sans-serif;cursor:pointer;transition:all .2s}
+    .dab:hover{border-color:var(--bacc);color:var(--acc);background:var(--abg)}
+    /* features */
+    .fg{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:3rem}
+    .fc{background:var(--bg2);border:1px solid var(--b);border-radius:16px;padding:2rem;position:relative;overflow:hidden;transition:border-color .3s;text-decoration:none;display:block;color:inherit}
+    .fc:hover{border-color:var(--bacc)}
+    .fci{width:46px;height:46px;background:var(--abg);border:1px solid var(--bacc);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:1.25rem}
+    .fct{font-family:'Syne',sans-serif;font-size:20px;font-weight:600;color:var(--t);margin-bottom:.5rem}
+    .fcd{font-size:14px;color:var(--t2);line-height:1.7}
+    .fctag{display:inline-block;margin-top:1rem;font-size:12px;color:var(--acc);background:var(--abg);border:1px solid var(--bacc);padding:3px 10px;border-radius:100px}
+    .fc-glow{position:absolute;top:-40px;right:-40px;width:150px;height:150px;background:radial-gradient(circle,rgba(232,146,10,.06) 0%,transparent 70%);border-radius:50%;pointer-events:none}
+    /* hiw */
+    .hiw-band{background:var(--bg2);border-top:1px solid var(--b);border-bottom:1px solid var(--b)}
+    .hiw-steps{display:grid;grid-template-columns:repeat(4,1fr);margin-top:3rem;position:relative}
+    .hiw-steps::before{content:'';position:absolute;top:20px;left:calc(12.5% + 20px);right:calc(12.5% + 20px);height:1px;background:linear-gradient(to right,var(--bacc),var(--b),var(--bacc))}
+    .hs{text-align:center;padding:0 1.5rem}
+    .hn{width:40px;height:40px;background:var(--bg);border:1px solid var(--bacc);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:var(--acc);margin:0 auto 1.25rem;position:relative;z-index:1}
+    .ht{font-family:'Syne',sans-serif;font-size:15px;font-weight:600;color:var(--t);margin-bottom:.45rem}
+    .hd{font-size:13px;color:var(--t2);line-height:1.6}
+    /* pricing */
+    .pg{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:3rem}
+    .pcard{background:var(--bg2);border:1px solid var(--b);border-radius:16px;padding:2rem;position:relative}
+    .pcard.feat{border-color:var(--bacc)}
+    .pcard.feat::before{content:'Most popular';position:absolute;top:-1px;left:50%;transform:translateX(-50%);background:var(--acc);color:#090909;font-size:10px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:3px 12px;border-radius:0 0 8px 8px}
+    .pplan{font-size:11px;font-weight:500;color:var(--t2);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.5rem}
+    .pprice{font-family:'Syne',sans-serif;font-size:40px;font-weight:700;color:var(--t);letter-spacing:-.02em;line-height:1;margin-bottom:.2rem}
+    .pprice span{font-size:15px;color:var(--t2);font-weight:400}
+    .pdesc{font-size:13px;color:var(--t2);margin-bottom:1.5rem;line-height:1.55}
+    .pfl{list-style:none;display:flex;flex-direction:column;gap:10px}
+    .pfl li{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--t2)}
+    .chk{color:var(--green);font-size:14px;flex-shrink:0;margin-top:1px}
+    .pcta{display:block;width:100%;margin-top:1.75rem;padding:12px;border-radius:8px;text-align:center;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;cursor:pointer;transition:all .2s;text-decoration:none}
+    .pcta.out{background:transparent;border:1px solid var(--b);color:var(--t)}
+    .pcta.out:hover{border-color:rgba(255,255,255,.2);background:rgba(255,255,255,.04)}
+    .pcta.sol{background:var(--acc);border:none;color:#090909}
+    .pcta.sol:hover{background:#FF9F1A;box-shadow:0 8px 24px rgba(232,146,10,.35)}
+    /* cta */
+    .ctab{border-top:1px solid var(--b);background:linear-gradient(to bottom,var(--bg2),var(--bg));text-align:center;padding:5rem 2rem}
+    .ctab h2{font-family:'Syne',sans-serif;font-size:clamp(28px,4vw,48px);font-weight:700;letter-spacing:-.025em;color:var(--t);margin-bottom:.75rem}
+    .ctab p{font-size:16px;color:var(--t2);margin-bottom:2rem}
+    /* footer */
+    footer{border-top:1px solid var(--b);padding:2.5rem;max-width:1200px;margin:0 auto}
+    .fi{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+    .fc2{font-size:13px;color:var(--t2)}
+    .flinks{display:flex;gap:1.5rem}
+    .flinks a{font-size:13px;color:var(--t2);text-decoration:none;transition:color .2s}
+    .flinks a:hover{color:var(--t)}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+    .fu{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+    .fu.in{opacity:1;transform:translateY(0)}
+    @media(max-width:900px){.fg,.hiw-steps,.pg{grid-template-columns:1fr 1fr}.hiw-steps::before{display:none}}
+    @media(max-width:600px){.hero{padding:6rem 1.5rem 3rem}.hero-stats{flex-direction:column}.stat-i{border-right:none;border-bottom:1px solid var(--b)}.stat-i:last-child{border-bottom:none}.fg,.hiw-steps,.pg{grid-template-columns:1fr}.dh{flex-direction:column;align-items:flex-start}.sw{padding:3.5rem 1.5rem}}
+  </style>
+</head>
+<body>
+<nav id="main-nav"></nav>
+
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="eyebrow-pill"><div class="ep-dot"></div>Live data from 11 Pakistani car platforms</div>
+  <h1 class="hero-headline">
+    <span class="hw" style="animation-delay:.2s">Pakistan's</span><br>
+    <span class="hw acc" style="animation-delay:.35s">smartest</span><span class="hw" style="animation-delay:.5s">&nbsp;car</span><br>
+    <span class="hw" style="animation-delay:.65s">market.</span>
+  </h1>
+  <p class="hero-sub">AI-powered deal scoring across PakWheels, OLX, Gari, CarFirst and 7 more — so you never overpay again.</p>
+  <p class="hero-urdu">Pakistan ka pehla AI-powered car market platform</p>
+  <div class="hero-actions">
+    <a href="#deals" class="btn-p">Explore live deals →</a>
+    <a href="#hiw" class="btn-g">How it works</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-i"><div class="stat-n"><em>11</em></div><div class="stat-l">Live sources</div></div>
+    <div class="stat-i"><div class="stat-n">50<em>K+</em></div><div class="stat-l">Active listings</div></div>
+    <div class="stat-i"><div class="stat-n"><em>AI</em>-tagged</div><div class="stat-l">Every listing scored</div></div>
+    <div class="stat-i"><div class="stat-n">4<em>h</em></div><div class="stat-l">Refresh interval</div></div>
+  </div>
+</section>
+
+<div class="mq-wrap"><div class="mq-track">
+  <div class="mi"><strong>PakWheels</strong></div><div class="mi"><span style="color:var(--acc)">·</span></div><div class="mi"><strong>Gari.pk</strong></div><div class="mi"><span style="color:var(--acc)">·</span></div><div class="mi"><strong>OLX Pakistan</strong></div><div class="mi"><span style="color:var(--acc)">·</span></div><div class="mi"><strong>CarFirst</strong></div><div class="mi"><span style="color:var(--acc)">·</span></div><div class="mi"><strong>AutoDeals.pk</strong></div><div class="mi"><span style="color:var(--acc)">·</span></div><div class="mi"><strong>CarMandi</strong></div><div class="mi"><span style="color:var(--acc)">·</span></div><div class="mi"><strong>Car Avenue</strong></div><div class="mi"><span style="color:var(--acc)">·</span></div><div class="mi"><strong>CarBazaar</strong></div><div class="mi"><span style="color:var(--acc)">·</span></div><div class="mi"><strong>Locanto</strong></div><div class="mi"><span style="color:var(--acc)">·</span></div><div class="mi"><strong>Verrtise</strong></div><div class="mi"><span style="color:var(--acc)">·</span></div><div class="mi"><strong>FB Marketplace</strong></div><div class="mi"><span style="color:var(--acc)">·</span></div>
+  <div class="mi"><strong>PakWheels</strong></div><div class="mi"><span style="color:var(--acc)">·</span></div><div class="mi"><strong>Gari.pk</strong></div><div class="mi"><span style="color:var(--acc)">·</span></div><div class="mi"><strong>OLX Pakistan</strong></div><div class="mi"><span style="color:var(--acc)">·</span></div><div class="mi"><strong>CarFirst</strong></div><div class="mi"><span style="color:var(--acc)">·</span></div><div class="mi"><strong>AutoDeals.pk</strong></div><div class="mi"><span style="color:var(--acc)">·</span></div><div class="mi"><strong>CarMandi</strong></div><div class="mi"><span style="color:var(--acc)">·</span></div><div class="mi"><strong>Car Avenue</strong></div><div class="mi"><span style="color:var(--acc)">·</span></div><div class="mi"><strong>CarBazaar</strong></div><div class="mi"><span style="color:var(--acc)">·</span></div><div class="mi"><strong>Locanto</strong></div><div class="mi"><span style="color:var(--acc)">·</span></div><div class="mi"><strong>Verrtise</strong></div><div class="mi"><span style="color:var(--acc)">·</span></div><div class="mi"><strong>FB Marketplace</strong></div><div class="mi"><span style="color:var(--acc)">·</span></div>
+</div></div>
+
+<!-- DEALS -->
+<div id="deals" class="sw">
+  <div class="dh">
+    <div><div class="etag fu">AI Deal Explorer</div><h2 class="stitle fu">Live deals, scored<br>by AI in real-time</h2></div>
+    <div class="fr fu">
+      <button class="fb on" onclick="fd('all',this)">All</button>
+      <button class="fb" onclick="fd('hot',this)">🔥 Great deals</button>
+      <button class="fb" onclick="fd('fair',this)">✅ Fair price</button>
+      <button class="fb" onclick="fd('over',this)">⚠️ Overpriced</button>
+    </div>
+  </div>
+  <div class="dg">
+    <div class="dc hot fu" data-tag="hot">
+      <div class="dt"><div class="badge hot">🔥 Great Deal</div><div class="sb">PakWheels</div></div>
+      <div class="di"><svg width="72" height="56" viewBox="0 0 72 56" fill="none"><path d="M6 44L13 24H59L66 44V50H6V44Z" stroke="white" stroke-width="1.5"/><path d="M13 24L18 12H54L59 24" stroke="white" stroke-width="1.5"/><circle cx="20" cy="50" r="6" stroke="white" stroke-width="1.5"/><circle cx="52" cy="50" r="6" stroke="white" stroke-width="1.5"/><rect x="28" y="14" width="16" height="8" rx="1" stroke="white" stroke-width="1.2"/></svg><div class="ic">4 photos</div></div>
+      <div class="dn">Toyota Corolla GLi 1.3 2020</div>
+      <div class="dsp"><span class="sp">Automatic</span><span class="sp">52,000 km</span><span class="sp">Karachi</span></div>
+      <div class="dpr"><div><div class="dprice">34.5L</div><div class="dpu">PKR</div></div><div class="md below">−14% vs market</div></div>
+      <div class="dm"><span>📍 Clifton, Karachi</span><span>⏱ 2 hrs ago</span></div>
+      <div class="dai"><strong>AI:</strong> 14% below 90-day median for this variant. Low mileage for a 2020. Strong buy.</div>
+      <button class="dab" onclick="goAnalyse('Toyota','Corolla','GLi 1.3','2020','52000','Automatic','3450000','Karachi')">🧠 Analyse this car →</button>
+    </div>
+    <div class="dc fair fu" data-tag="fair" style="transition-delay:.08s">
+      <div class="dt"><div class="badge fair">✅ Fair Price</div><div class="sb">Gari.pk</div></div>
+      <div class="di"><svg width="72" height="56" viewBox="0 0 72 56" fill="none"><path d="M6 44L13 24H59L66 44V50H6V44Z" stroke="white" stroke-width="1.5"/><path d="M13 24L18 12H54L59 24" stroke="white" stroke-width="1.5"/><circle cx="20" cy="50" r="6" stroke="white" stroke-width="1.5"/><circle cx="52" cy="50" r="6" stroke="white" stroke-width="1.5"/></svg><div class="ic">7 photos</div></div>
+      <div class="dn">Honda City 1.3L Aspire 2021</div>
+      <div class="dsp"><span class="sp">Manual</span><span class="sp">31,000 km</span><span class="sp">Lahore</span></div>
+      <div class="dpr"><div><div class="dprice">49.0L</div><div class="dpu">PKR</div></div><div class="md flat">±2% market</div></div>
+      <div class="dm"><span>📍 DHA Ph.5, Lahore</span><span>⏱ 5 hrs ago</span></div>
+      <div class="dai"><strong>AI:</strong> Within ±5% of Lahore median. Negotiate Rs. 1–2L downward.</div>
+      <button class="dab" onclick="goAnalyse('Honda','City','1.3L Aspire','2021','31000','Manual','4900000','Lahore')">🧠 Analyse this car →</button>
+    </div>
+    <div class="dc over fu" data-tag="over" style="transition-delay:.16s">
+      <div class="dt"><div class="badge over">⚠️ Overpriced</div><div class="sb">OLX</div></div>
+      <div class="di"><svg width="72" height="56" viewBox="0 0 72 56" fill="none"><path d="M6 44L13 24H59L66 44V50H6V44Z" stroke="white" stroke-width="1.5"/><path d="M13 24L18 12H54L59 24" stroke="white" stroke-width="1.5"/><circle cx="20" cy="50" r="6" stroke="white" stroke-width="1.5"/><circle cx="52" cy="50" r="6" stroke="white" stroke-width="1.5"/></svg><div class="ic">3 photos</div></div>
+      <div class="dn">Suzuki Alto VXL AGS 2022</div>
+      <div class="dsp"><span class="sp">Auto AGS</span><span class="sp">18,000 km</span><span class="sp">Islamabad</span></div>
+      <div class="dpr"><div><div class="dprice">30.5L</div><div class="dpu">PKR</div></div><div class="md above">+21% vs market</div></div>
+      <div class="dm"><span>📍 F-10, Islamabad</span><span>⏱ 1 day ago</span></div>
+      <div class="dai"><strong>AI:</strong> 21% above median for AGS variant. Walk or negotiate hard to 25L.</div>
+      <button class="dab" onclick="goAnalyse('Suzuki','Alto','VXL AGS','2022','18000','Auto AGS','3050000','Islamabad')">🧠 Analyse this car →</button>
+    </div>
+    <div class="dc hot fu" data-tag="hot" style="transition-delay:.04s">
+      <div class="dt"><div class="badge hot">🔥 Great Deal</div><div class="sb">CarFirst</div></div>
+      <div class="di"><svg width="72" height="56" viewBox="0 0 72 56" fill="none"><path d="M6 44L13 24H59L66 44V50H6V44Z" stroke="white" stroke-width="1.5"/><path d="M13 24L18 12H54L59 24" stroke="white" stroke-width="1.5"/><circle cx="20" cy="50" r="6" stroke="white" stroke-width="1.5"/><circle cx="52" cy="50" r="6" stroke="white" stroke-width="1.5"/></svg><div class="ic">9 photos</div></div>
+      <div class="dn">Toyota Yaris ATIV X 1.5 2021</div>
+      <div class="dsp"><span class="sp">CVT</span><span class="sp">44,000 km</span><span class="sp">Karachi</span></div>
+      <div class="dpr"><div><div class="dprice">47.0L</div><div class="dpu">PKR</div></div><div class="md below">−11% vs market</div></div>
+      <div class="dm"><span>📍 Gulshan, Karachi</span><span>⏱ 3 hrs ago</span></div>
+      <div class="dai"><strong>AI:</strong> CarFirst certified + 11% below median. Strong buy.</div>
+      <button class="dab" onclick="goAnalyse('Toyota','Yaris','ATIV X 1.5','2021','44000','CVT','4700000','Karachi')">🧠 Analyse this car →</button>
+    </div>
+    <div class="dc fair fu" data-tag="fair" style="transition-delay:.12s">
+      <div class="dt"><div class="badge fair">✅ Fair Price</div><div class="sb">AutoDeals.pk</div></div>
+      <div class="di"><svg width="72" height="56" viewBox="0 0 72 56" fill="none"><path d="M6 44L13 24H59L66 44V50H6V44Z" stroke="white" stroke-width="1.5"/><path d="M13 24L18 12H54L59 24" stroke="white" stroke-width="1.5"/><circle cx="20" cy="50" r="6" stroke="white" stroke-width="1.5"/><circle cx="52" cy="50" r="6" stroke="white" stroke-width="1.5"/></svg><div class="ic">6 photos</div></div>
+      <div class="dn">Honda Civic 1.8 Oriel 2019</div>
+      <div class="dsp"><span class="sp">CVT</span><span class="sp">68,000 km</span><span class="sp">Rawalpindi</span></div>
+      <div class="dpr"><div><div class="dprice">62.0L</div><div class="dpu">PKR</div></div><div class="md flat">+3% market</div></div>
+      <div class="dm"><span>📍 Satellite Town, Rwp</span><span>⏱ 6 hrs ago</span></div>
+      <div class="dai"><strong>AI:</strong> Slight premium justified. Offer 60L — seller has room.</div>
+      <button class="dab" onclick="goAnalyse('Honda','Civic','1.8 Oriel','2019','68000','CVT','6200000','Rawalpindi')">🧠 Analyse this car →</button>
+    </div>
+    <div class="dc hot fu" data-tag="hot" style="transition-delay:.2s">
+      <div class="dt"><div class="badge hot">🔥 Great Deal</div><div class="sb">CarMandi</div></div>
+      <div class="di"><svg width="72" height="56" viewBox="0 0 72 56" fill="none"><path d="M6 44L13 24H59L66 44V50H6V44Z" stroke="white" stroke-width="1.5"/><path d="M13 24L18 12H54L59 24" stroke="white" stroke-width="1.5"/><circle cx="20" cy="50" r="6" stroke="white" stroke-width="1.5"/><circle cx="52" cy="50" r="6" stroke="white" stroke-width="1.5"/></svg><div class="ic">12 photos</div></div>
+      <div class="dn">Suzuki Swift DLX 1.3 2020</div>
+      <div class="dsp"><span class="sp">Auto</span><span class="sp">38,000 km</span><span class="sp">Lahore</span></div>
+      <div class="dpr"><div><div class="dprice">28.9L</div><div class="dpu">PKR</div></div><div class="md below">−18% vs market</div></div>
+      <div class="dm"><span>📍 Model Town, Lahore</span><span>⏱ 45 min ago</span></div>
+      <div class="dai"><strong>AI:</strong> Best Swift deal today. 18% below median — act fast.</div>
+      <button class="dab" onclick="goAnalyse('Suzuki','Swift','DLX 1.3','2020','38000','Automatic','2890000','Lahore')">🧠 Analyse this car →</button>
+    </div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<div id="features" style="background:var(--bg);border-top:1px solid var(--b)">
+<div class="sw">
+  <div class="etag fu">Platform features</div>
+  <h2 class="stitle fu">Everything you need to<br>buy smarter in Pakistan</h2>
+  <div class="fg">
+    <a href="pakwheeliq-analyse.html" class="fc fu"><div class="fc-glow"></div><div class="fci">🔍</div><div class="fct">AI Deal Explorer</div><div class="fcd">Search 11 live sources at once. Every listing auto-tagged against a rolling 90-day median for make, model, year and city.</div><div class="fctag">Live · 50K+ listings</div></a>
+    <a href="pakwheeliq-analyse.html" class="fc fu" style="transition-delay:.08s"><div class="fc-glow"></div><div class="fci">🧠</div><div class="fct">AI Car Analyser</div><div class="fcd">Enter any car's details. Get Pros, Cons, a 1–10 value score, and one better alternative car recommendation for Pakistan.</div><div class="fctag">1 credit per analysis</div></a>
+    <a href="pakwheeliq-analyse.html" class="fc fu" style="transition-delay:.04s"><div class="fc-glow"></div><div class="fci">⚖️</div><div class="fct">Side-by-Side Compare</div><div class="fcd">AI analyses both cars in parallel and delivers a definitive verdict on which is better value for a Pakistani buyer.</div><div class="fctag">1 credit per compare</div></a>
+    <a href="pakwheeliq-community.html" class="fc fu" style="transition-delay:.12s"><div class="fc-glow"></div><div class="fci">🏁</div><div class="fct">Verified Petrolhead Hub</div><div class="fcd">NIC-verified, manually approved communities. No spam, no fraud. A real space for real car people across Pakistan.</div><div class="fctag">NIC-verified only</div></a>
+  </div>
+</div>
+</div>
+
+<!-- HOW IT WORKS -->
+<div id="hiw" class="hiw-band">
+<div class="sw">
+  <div class="etag fu">How it works</div>
+  <h2 class="stitle fu">Four steps from search<br>to smart decision</h2>
+  <div class="hiw-steps">
+    <div class="hs fu"><div class="hn">1</div><div class="ht">We scrape 11 sources</div><div class="hd">Live listings from PakWheels, OLX, Gari, CarFirst and 7 others — refreshed every 4 hours.</div></div>
+    <div class="hs fu" style="transition-delay:.08s"><div class="hn">2</div><div class="ht">AI prices every listing</div><div class="hd">Claude compares each price against a 90-day rolling median for make, model, year and city.</div></div>
+    <div class="hs fu" style="transition-delay:.16s"><div class="hn">3</div><div class="ht">You search and filter</div><div class="hd">Browse tagged deals or deep-analyse any car. Compare two cars head-to-head instantly.</div></div>
+    <div class="hs fu" style="transition-delay:.24s"><div class="hn">4</div><div class="ht">Buy with confidence</div><div class="hd">Armed with data and verified community insights, negotiate from a position of real knowledge.</div></div>
+  </div>
+</div>
+</div>
+
+<!-- PRICING -->
+<div id="pricing" style="background:var(--bg)">
+<div class="sw">
+  <div class="etag fu">Pricing</div>
+  <h2 class="stitle fu">Start free.<br>Pay only when you need more.</h2>
+  <div class="pg">
+    <div class="pcard fu"><div class="pplan">Free</div><div class="pprice">Rs. 0 <span>/ forever</span></div><div class="pdesc">3 free credits on signup.</div><ul class="pfl"><li><span class="chk">✓</span>Unlimited deal browsing</li><li><span class="chk">✓</span>3 AI analyses or compares</li><li><span class="chk">✓</span>Community access</li></ul><a href="pakwheeliq-analyse.html" class="pcta out">Start analysing →</a></div>
+    <div class="pcard feat fu" style="transition-delay:.1s"><div class="pplan">Analyse Pack</div><div class="pprice">Rs. 500 <span>/ 5 credits</span></div><div class="pdesc">Best for active shortlisting.</div><ul class="pfl"><li><span class="chk">✓</span>5 AI car analyses</li><li><span class="chk">✓</span>Full pros/cons + rank</li><li><span class="chk">✓</span>Better alternative suggestion</li><li><span class="chk">✓</span>Side-by-side compare</li></ul><a href="pakwheeliq-credits.html" class="pcta sol">Buy for Rs. 500 →</a></div>
+    <div class="pcard fu" style="transition-delay:.2s"><div class="pplan">Chat Pack</div><div class="pprice">Rs. 500 <span>/ 50 msgs</span></div><div class="pdesc">Ask AI anything about the market.</div><ul class="pfl"><li><span class="chk">✓</span>50 AI chat messages</li><li><span class="chk">✓</span>Market trends & pricing</li><li><span class="chk">✓</span>Negotiation tips per model</li></ul><a href="pakwheeliq-credits.html" class="pcta out">Buy chat pack →</a></div>
+  </div>
+</div>
+</div>
+
+<div class="ctab">
+  <h2 class="fu">Stop guessing.<br>Start knowing.</h2>
+  <p class="fu">Join thousands of Pakistani buyers who use AI to negotiate smarter.</p>
+  <div class="fu" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+    <a href="pakwheeliq-analyse.html" class="btn-p">Start analysing →</a>
+    <a href="pakwheeliq-community.html" class="btn-g">Join community</a>
+  </div>
+</div>
+
+<footer><div class="fi">
+  <div>
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:.4rem">
+      <div style="width:32px;height:32px;background:#E8920A;border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:13px;color:#090909">PW</div>
+      <span style="font-family:'Syne',sans-serif;font-weight:700;font-size:17px;color:#F0EFE9">PakWheel<em style="font-style:normal;color:#E8920A">IQ</em></span>
+    </div>
+    <div class="fc2">© 2025 PakWheelIQ · Built in Pakistan 🇵🇰</div>
+  </div>
+  <div class="flinks"><a href="#">Privacy</a><a href="#">Terms</a><a href="pakwheeliq-credits.html">Credits</a><a href="#">API</a></div>
+</div></footer>
+
+<script src="pakwheeliq-app.js"></script>
+<script>
+  APP.init('deals');
+  window.addEventListener('scroll',()=>{ document.getElementById('main-nav').style.background=window.scrollY>20?'rgba(9,9,9,.98)':'rgba(9,9,9,.94)'; },{passive:true});
+  function fd(tag,btn){document.querySelectorAll('.fb').forEach(b=>b.classList.remove('on'));btn.classList.add('on');document.querySelectorAll('.dc').forEach(c=>{const show=tag==='all'||c.dataset.tag===tag;if(show){c.style.display='';requestAnimationFrame(()=>{c.style.transition='opacity .3s ease,transform .3s ease,border-color .25s,box-shadow .25s';c.style.opacity='1';});}else{c.style.opacity='0';c.style.transform='translateY(8px)';setTimeout(()=>{c.style.display='none';},280);}});}
+  function goAnalyse(make,model,variant,year,mileage,trans,price,city){
+    if(APP.getCredits()<=0){APP.toast('No credits left — buy a pack first','red');setTimeout(()=>{window.location.href='pakwheeliq-credits.html';},1200);return;}
+    sessionStorage.setItem('pwiq_prefill',JSON.stringify({make,model,variant,year,mileage,trans,price,city}));
+    window.location.href='pakwheeliq-analyse.html';
+  }
+  const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');obs.unobserve(x.target);}}),{threshold:.08});
+  document.querySelectorAll('.fu').forEach(el=>obs.observe(el));
+</script>
+<script src="pakwheeliq-app.js"></script>
+<script>PWApp.init("deals");</script>
+</body>
+</html>

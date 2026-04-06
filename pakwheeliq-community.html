@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Community — PakWheelIQ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{--bg:#090909;--bg2:#0F0F10;--bg3:#141415;--bg4:#1A1A1B;--acc:#E8920A;--b:rgba(255,255,255,.08);--bacc:rgba(232,146,10,.3);--t:#F0EFE9;--t2:#7A7870;--t3:#4A4945;--green:#1FA06B;--gbg:rgba(31,160,107,.12);--rbg:rgba(226,75,74,.1);--red:#E24B4A;--abg:rgba(232,146,10,.1);--blue-bg:rgba(55,138,221,.08)}
+    html{scroll-behavior:smooth}
+    body{background:var(--bg);color:var(--t);font-family:'DM Sans',sans-serif;font-size:16px;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+    ::-webkit-scrollbar{width:3px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--acc);border-radius:2px}
+    /* layout */
+    .shell{display:grid;grid-template-columns:268px 1fr 280px;min-height:100vh;padding-top:64px}
+    @media(max-width:1100px){.shell{grid-template-columns:240px 1fr}}
+    @media(max-width:768px){.shell{grid-template-columns:1fr}}
+    /* sidebar left */
+    .sl{border-right:1px solid var(--b);padding:1.25rem .875rem;height:calc(100vh - 64px);position:sticky;top:64px;overflow-y:auto;display:flex;flex-direction:column;gap:.2rem}
+    .sl::-webkit-scrollbar{width:2px}
+    .ss{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--t3);padding:.7rem .7rem .25rem;margin-top:.5rem}
+    .si{display:flex;align-items:center;gap:10px;padding:.6rem .7rem;border-radius:9px;cursor:pointer;transition:all .2s;text-decoration:none;color:var(--t2);font-size:14px;border:1px solid transparent}
+    .si:hover{background:var(--bg2);color:var(--t)}
+    .si.on{background:var(--abg);border-color:var(--bacc);color:var(--acc)}
+    .si-icon{width:30px;height:30px;border-radius:7px;background:var(--bg3);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+    .si.on .si-icon{background:rgba(232,146,10,.15)}
+    .si-name{flex:1;font-weight:500}
+    .si-badge{background:var(--rbg);color:#F09595;border:1px solid rgba(226,75,74,.2);font-size:10px;font-weight:600;padding:1px 6px;border-radius:100px}
+    .si-dot{width:6px;height:6px;background:var(--green);border-radius:50%;flex-shrink:0}
+    .new-btn{display:flex;align-items:center;gap:8px;margin-top:auto;padding:.65rem .7rem;border:1px dashed var(--b);border-radius:9px;cursor:pointer;color:var(--t2);font-size:13px;transition:all .2s;background:transparent;font-family:'DM Sans',sans-serif;width:100%}
+    .new-btn:hover{border-color:var(--bacc);color:var(--acc);background:var(--abg)}
+    /* main */
+    .main{padding:0;display:flex;flex-direction:column}
+    .ch{padding:1rem 1.5rem;border-bottom:1px solid var(--b);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.75rem;background:rgba(9,9,9,.85);backdrop-filter:blur(10px);position:sticky;top:64px;z-index:50}
+    .ch-l{display:flex;align-items:center;gap:12px}
+    .ch-icon{width:38px;height:38px;background:var(--abg);border:1px solid var(--bacc);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+    .ch-name{font-family:'Syne',sans-serif;font-size:17px;font-weight:700;color:var(--t)}
+    .ch-desc{font-size:12px;color:var(--t2)}
+    .ch-r{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+    .online-pill{display:flex;align-items:center;gap:6px;background:var(--gbg);border:1px solid rgba(31,160,107,.2);padding:4px 10px;border-radius:100px;font-size:12px;color:#5DCAA5}
+    .opulse{width:6px;height:6px;background:var(--green);border-radius:50%;animation:pulse 2s ease infinite;flex-shrink:0}
+    @keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.4);opacity:.6}}
+    .nic-lock{font-size:12px;color:var(--t2);display:flex;align-items:center;gap:5px}
+    /* messages */
+    .msgs{flex:1;overflow-y:auto;padding:1.5rem;display:flex;flex-direction:column;gap:1px;min-height:0;max-height:calc(100vh - 256px)}
+    .msgs::-webkit-scrollbar{width:2px}
+    .day-div{text-align:center;font-size:11px;color:var(--t3);letter-spacing:.05em;margin:1rem 0;display:flex;align-items:center;gap:10px}
+    .day-div::before,.day-div::after{content:'';flex:1;height:1px;background:var(--b)}
+    .msg{display:flex;gap:10px;padding:.35rem 0;border-radius:8px;transition:background .15s}
+    .msg:hover{background:rgba(255,255,255,.018)}
+    .m-av{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;flex-shrink:0;margin-top:2px}
+    .m-body{flex:1;min-width:0}
+    .m-head{display:flex;align-items:baseline;gap:8px;margin-bottom:2px}
+    .m-user{font-size:14px;font-weight:500;color:var(--t)}
+    .m-time{font-size:11px;color:var(--t3)}
+    .m-vtick{display:inline-flex;align-items:center;gap:3px;background:rgba(31,160,107,.1);border:1px solid rgba(31,160,107,.2);color:#5DCAA5;font-size:10px;font-weight:500;padding:1px 6px;border-radius:4px;margin-left:4px}
+    .m-text{font-size:14px;color:var(--t2);line-height:1.6;word-break:break-word}
+    .m-text a{color:var(--acc);text-decoration:none}
+    .msg.system .m-text{color:var(--t3);font-style:italic;font-size:13px}
+    .msg.ai .m-av{background:var(--abg);border:1px solid var(--bacc)}
+    .msg.ai .m-user{color:var(--acc)}
+    .msg.you .m-av{background:var(--abg);color:var(--acc)}
+    .msg.you .m-user{color:var(--acc)}
+    /* input */
+    .inp-area{padding:1rem 1.5rem;border-top:1px solid var(--b);background:var(--bg)}
+    .inp-wrap{background:var(--bg2);border:1px solid var(--b);border-radius:12px;display:flex;align-items:flex-end;gap:8px;padding:.65rem .65rem .65rem 1rem;transition:border-color .2s}
+    .inp-wrap:focus-within{border-color:var(--bacc)}
+    .msg-inp{flex:1;background:transparent;border:none;outline:none;color:var(--t);font-family:'DM Sans',sans-serif;font-size:14px;resize:none;min-height:24px;max-height:120px;line-height:1.5}
+    .msg-inp::placeholder{color:var(--t3)}
+    .ia{display:flex;gap:6px;align-items:flex-end}
+    .ib{width:34px;height:34px;border-radius:8px;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px;transition:all .2s;background:transparent;color:var(--t2)}
+    .ib:hover{color:var(--t);background:var(--bg3)}
+    .send-btn{background:var(--acc);color:#090909;border:none;width:34px;height:34px;border-radius:8px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:15px;transition:all .2s}
+    .send-btn:hover{background:#FF9F1A;transform:scale(1.05)}
+    .typi{font-size:12px;color:var(--t3);margin-top:6px;min-height:18px}
+    .tdots{display:inline-flex;gap:3px;align-items:center}
+    .tdots span{width:4px;height:4px;background:var(--t3);border-radius:50%;animation:td .9s ease infinite}
+    .tdots span:nth-child(2){animation-delay:.15s}.tdots span:nth-child(3){animation-delay:.3s}
+    @keyframes td{0%,80%,100%{transform:translateY(0)}40%{transform:translateY(-4px)}}
+    /* right sidebar */
+    .sr{border-left:1px solid var(--b);padding:1.5rem 1rem;height:calc(100vh - 64px);position:sticky;top:64px;overflow-y:auto;display:flex;flex-direction:column;gap:1.25rem}
+    @media(max-width:1100px){.sr{display:none}}
+    .rs-sec{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--t3);margin-bottom:.6rem}
+    .mr{display:flex;align-items:center;gap:8px;padding:.35rem .25rem;border-radius:7px;cursor:pointer;transition:background .15s}
+    .mr:hover{background:var(--bg2)}
+    .mav{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;flex-shrink:0}
+    .mn{font-size:13px;color:var(--t2);flex:1}
+    .mon{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+    .mon.on{background:var(--green)}.mon.off{background:var(--t3)}
+    .rules-card{background:var(--bg2);border:1px solid var(--b);border-radius:12px;padding:1rem}
+    .rules-card h4{font-size:13px;font-weight:600;color:var(--t);margin-bottom:.75rem}
+    .ri{display:flex;gap:8px;font-size:12px;color:var(--t2);margin-bottom:.5rem;line-height:1.5}
+    .rn{color:var(--acc);font-weight:600;flex-shrink:0}
+    /* gate */
+    .gate{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4rem 2rem;text-align:center;flex:1}
+    .gate-icon{font-size:56px;margin-bottom:1.25rem}
+    .gate-title{font-family:'Syne',sans-serif;font-size:24px;font-weight:700;color:var(--t);margin-bottom:.6rem}
+    .gate-sub{font-size:15px;color:var(--t2);max-width:380px;margin:0 auto 2rem;line-height:1.7}
+    .gate-btn{background:var(--acc);color:#090909;border:none;padding:13px 28px;border-radius:10px;font-family:'Syne',sans-serif;font-size:15px;font-weight:700;cursor:pointer;transition:all .2s}
+    .gate-btn:hover{background:#FF9F1A;transform:translateY(-2px);box-shadow:0 10px 28px rgba(232,146,10,.35)}
+    .gate-note{font-size:12px;color:var(--t3);margin-top:1rem}
+    /* overlays */
+    .overlay{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:300;display:flex;align-items:center;justify-content:center;padding:1rem;backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .25s}
+    .overlay.show{opacity:1;pointer-events:all}
+    .modal{background:var(--bg2);border:1px solid var(--b);border-radius:18px;padding:2rem;width:100%;max-width:480px;transform:translateY(20px) scale(.97);transition:all .3s;max-height:90vh;overflow-y:auto}
+    .overlay.show .modal{transform:translateY(0) scale(1)}
+    .modal-title{font-family:'Syne',sans-serif;font-size:22px;font-weight:700;color:var(--t);margin-bottom:.4rem}
+    .modal-sub{font-size:14px;color:var(--t2);margin-bottom:1.75rem;line-height:1.65}
+    .mclose{position:absolute;top:1.25rem;right:1.25rem;background:var(--bg3);border:1px solid var(--b);color:var(--t2);width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;transition:all .2s}
+    .mclose:hover{color:var(--t)}
+    .mwrap{position:relative}
+    .field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+    .field label{font-size:12px;font-weight:500;color:var(--t2);text-transform:uppercase;letter-spacing:.05em}
+    .field input,.field select,.field textarea{background:var(--bg3);border:1px solid var(--b);border-radius:8px;padding:10px 14px;color:var(--t);font-family:'DM Sans',sans-serif;font-size:14px;outline:none;transition:border-color .2s}
+    .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--bacc)}
+    .field input::placeholder,.field textarea::placeholder{color:var(--t3)}
+    .field select option{background:#1a1a1b}
+    .field textarea{resize:vertical;min-height:72px}
+    .mbtn{width:100%;padding:13px;background:var(--acc);color:#090909;border:none;border-radius:10px;font-family:'Syne',sans-serif;font-size:15px;font-weight:700;cursor:pointer;transition:all .2s;margin-top:4px}
+    .mbtn:hover:not(:disabled){background:#FF9F1A;transform:translateY(-1px)}
+    .mbtn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+    .mbtn-g{width:100%;padding:12px;background:transparent;color:var(--t2);border:1px solid var(--b);border-radius:10px;font-family:'DM Sans',sans-serif;font-size:14px;cursor:pointer;transition:all .2s;margin-top:8px}
+    .mbtn-g:hover{border-color:rgba(255,255,255,.2);color:var(--t)}
+    /* nic steps */
+    .nic-steps{display:flex;gap:0;margin-bottom:1.75rem}
+    .nstep{flex:1;text-align:center;position:relative}
+    .nstep::after{content:'';position:absolute;top:14px;left:50%;right:-50%;height:1px;background:var(--b)}
+    .nstep:last-child::after{display:none}
+    .nsdot{width:28px;height:28px;border-radius:50%;border:1px solid var(--b);background:var(--bg3);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:var(--t3);margin:0 auto .4rem;position:relative;z-index:1;transition:all .3s}
+    .nstep.done .nsdot{background:var(--green);border-color:var(--green);color:#fff}
+    .nstep.active .nsdot{background:var(--abg);border-color:var(--bacc);color:var(--acc)}
+    .nslabel{font-size:10px;color:var(--t3);letter-spacing:.04em}
+    .nstep.done .nslabel,.nstep.active .nslabel{color:var(--t2)}
+    .upload-z{border:1px dashed var(--b);border-radius:10px;padding:2rem;text-align:center;cursor:pointer;transition:all .2s;margin-bottom:14px}
+    .upload-z:hover{border-color:var(--bacc);background:var(--abg)}
+    .upload-z.has{border-color:var(--green);background:var(--gbg)}
+    .info-box{background:var(--blue-bg);border:1px solid rgba(55,138,221,.2);border-radius:9px;padding:.7rem 1rem;font-size:13px;color:#85B7EB;line-height:1.6;margin-bottom:14px}
+    .success-box{background:var(--gbg);border:1px solid rgba(31,160,107,.2);border-radius:9px;padding:.7rem 1rem;font-size:13px;color:#5DCAA5;line-height:1.6;margin-bottom:14px}
+    .warn-box{background:var(--abg);border:1px solid var(--bacc);border-radius:9px;padding:.7rem 1rem;font-size:13px;color:#EF9F27;line-height:1.6;margin-bottom:14px}
+    /* create community */
+    .char-c{font-size:11px;color:var(--t3);text-align:right;margin-top:-10px;margin-bottom:8px}
+    .slug-p{font-size:12px;color:var(--t2);margin-top:-8px;margin-bottom:14px}
+    .slug-p span{color:var(--acc)}
+    .catg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+    .catb{padding:.5rem .75rem;border-radius:8px;border:1px solid var(--b);background:var(--bg3);color:var(--t2);font-size:12px;cursor:pointer;transition:all .2s;text-align:center;font-family:'DM Sans',sans-serif}
+    .catb:hover,.catb.on{border-color:var(--bacc);background:var(--abg);color:var(--acc)}
+  </style>
+</head>
+<body>
+<nav id="main-nav"></nav>
+
+<div class="shell">
+  <!-- LEFT SIDEBAR -->
+  <aside class="sl">
+    <div class="ss">General</div>
+    <a class="si on" onclick="openCh(event,'🔥','Petrolhead Hub','Pakistan\'s main car chat — all makes welcome',312)"><div class="si-icon">🔥</div><div class="si-name">Petrolhead Hub</div><div class="si-badge">12</div></a>
+    <a class="si" onclick="openCh(event,'📢','Deal Alerts','Hot deals posted by the community',88)"><div class="si-icon">📢</div><div class="si-name">Deal Alerts</div><div class="si-dot"></div></a>
+    <a class="si" onclick="openCh(event,'🤖','Ask AI','Chat directly with PakWheelIQ AI',0)"><div class="si-icon">🤖</div><div class="si-name">Ask AI</div></a>
+    <div class="ss">Communities</div>
+    <a class="si" onclick="openCh(event,'🏁','Karachi Track Community','Sanctioned track days, timing sheets, build logs',47)"><div class="si-icon">🏁</div><div class="si-name">Karachi Track</div><div class="si-dot"></div></a>
+    <a class="si" onclick="openCh(event,'🇯🇵','Lahore JDM Owners','Japanese imports, mods, group buys',29)"><div class="si-icon">🇯🇵</div><div class="si-name">Lahore JDM</div></a>
+    <a class="si" onclick="openCh(event,'⚡','Islamabad EV Club','BYD, MG, Haval EV owners & charging',19)"><div class="si-icon">⚡</div><div class="si-name">Islamabad EV</div><div class="si-dot"></div></a>
+    <a class="si" onclick="openCh(event,'🚗','Suzuki Gang','Mehran, Alto, Cultus, Swift owners',156)"><div class="si-icon">🚗</div><div class="si-name">Suzuki Gang</div><div class="si-badge">3</div></a>
+    <a class="si" onclick="openCh(event,'💰','Karachi Buy & Sell','Verified listings only — no spam',64)"><div class="si-icon">💰</div><div class="si-name">KHI Buy & Sell</div></a>
+    <div class="ss">Your communities</div>
+    <div id="myCommsList"><div style="padding:.5rem .7rem;font-size:12px;color:var(--t3)">None yet — create one below</div></div>
+    <button class="new-btn" onclick="openCreate()"><span style="font-size:16px">+</span><span>Create a community</span></button>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main" id="mainContent">
+    <div class="ch" id="channelHeader">
+      <div class="ch-l">
+        <div class="ch-icon" id="chIcon">🔥</div>
+        <div><div class="ch-name" id="chName">Petrolhead Hub</div><div class="ch-desc" id="chDesc">Pakistan's main car chat — all makes welcome</div></div>
+      </div>
+      <div class="ch-r">
+        <div class="online-pill"><div class="opulse"></div><span id="onlineCount">312 online</span></div>
+        <div class="nic-lock">🔒 NIC verified only</div>
+      </div>
+    </div>
+
+    <!-- GATE -->
+    <div class="gate" id="gateView">
+      <div class="gate-icon">🛡️</div>
+      <div class="gate-title">Verification required</div>
+      <div class="gate-sub">PakWheelIQ communities are NIC-verified and manually approved. This eliminates spam, fraud, and fake accounts — keeping it a real space for real petrolheads.</div>
+      <button class="gate-btn" onclick="openNIC()">Verify my CNIC now →</button>
+      <div class="gate-note">Takes 2 minutes. Your CNIC is never stored in full — only a one-way hash.</div>
+    </div>
+
+    <!-- CHAT -->
+    <div id="chatView" style="display:none;flex-direction:column;flex:1;min-height:0">
+      <div class="msgs" id="msgs">
+        <div class="day-div">Today</div>
+        <div class="msg"><div class="m-av" style="background:#2a1f0a;color:#E8920A">AK</div><div class="m-body"><div class="m-head"><span class="m-user">Ahmed_Karachi</span><span class="m-vtick">✓ Verified</span><span class="m-time">9:14 AM</span></div><div class="m-text">Bhai anyone seen the new Changan Uni-T prices? Dealer quoted 6.2L yesterday, feels insane for a 1.5T</div></div></div>
+        <div class="msg"><div class="m-av" style="background:#0a1f14;color:#1FA06B">ZL</div><div class="m-body"><div class="m-head"><span class="m-user">ZubairLahori</span><span class="m-vtick">✓ Verified</span><span class="m-time">9:17 AM</span></div><div class="m-text">@Ahmed_Karachi that's on-road full. Ex-factory is around 5.7L. Still I'd look at MG HS at that budget, better resale here in LHR</div></div></div>
+        <div class="msg"><div class="m-av" style="background:#1a0a20;color:#7F77DD">FS</div><div class="m-body"><div class="m-head"><span class="m-user">FaisalSialkoti</span><span class="m-vtick">✓ Verified</span><span class="m-time">9:22 AM</span></div><div class="m-text">MG HS resale is hit or miss yaar. Toyota still king for resale in small cities</div></div></div>
+        <div class="msg ai"><div class="m-av" style="font-size:16px">🤖</div><div class="m-body"><div class="m-head"><span class="m-user">PakWheelIQ AI</span><span class="m-time">9:29 AM</span></div><div class="m-text">@RaoImran_Isb The KIA Sportage 2.0 AT (2022-2023 batch) has a known issue with the transmission oil cooler line on early units. At 40k service: change transmission fluid regardless, check front differential mount bushings. Estimated cost in ISB: Rs. 18,000–22,000 at a dealer.</div></div></div>
+        <div class="msg"><div class="m-av" style="background:#0a1a14;color:#1FA06B">HB</div><div class="m-body"><div class="m-head"><span class="m-user">HamzaButt_LHR</span><span class="m-vtick">✓ Verified</span><span class="m-time">9:41 AM</span></div><div class="m-text">Reminder: Karachi Track Community has a weekend session this Saturday 8am. Only verified members can register.</div></div></div>
+        <div class="msg system"><div class="m-av" style="background:var(--bg3);color:var(--t3);font-size:11px">SYS</div><div class="m-body"><div class="m-head"><span class="m-user" style="color:var(--t3)">System</span><span class="m-time">9:45 AM</span></div><div class="m-text">NasirAuto_KHI joined — NIC verified ✓</div></div></div>
+        <div class="msg"><div class="m-av" style="background:#1a120a;color:#BA7517">NA</div><div class="m-body"><div class="m-head"><span class="m-user">NasirAuto_KHI</span><span class="m-vtick">✓ Verified</span><span class="m-time">9:46 AM</span></div><div class="m-text">Salam everyone 🙌 just got verified. Good to be in a cleaner community</div></div></div>
+      </div>
+      <div class="inp-area">
+        <div class="inp-wrap">
+          <textarea class="msg-inp" id="msgInp" rows="1" placeholder="Message #petrolhead-hub…" onkeydown="handleKey(event)" oninput="autoResize(this)"></textarea>
+          <div class="ia">
+            <button class="ib" title="Ask AI" onclick="injectAI()" style="color:var(--acc)">🤖</button>
+            <button class="send-btn" onclick="sendMsg()">➤</button>
+          </div>
+        </div>
+        <div class="typi" id="typi"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- RIGHT SIDEBAR -->
+  <aside class="sr">
+    <div>
+      <div class="rs-sec">Online now — 312</div>
+      <div class="mr"><div class="mav" style="background:#2a1f0a;color:#E8920A">AK</div><div class="mn">Ahmed_Karachi</div><div class="mon on"></div></div>
+      <div class="mr"><div class="mav" style="background:#0a1f14;color:#1FA06B">ZL</div><div class="mn">ZubairLahori</div><div class="mon on"></div></div>
+      <div class="mr"><div class="mav" style="background:#0a1520;color:#378ADD">RI</div><div class="mn">RaoImran_Isb</div><div class="mon on"></div></div>
+      <div class="mr"><div class="mav" style="background:#1a0a20;color:#7F77DD">FS</div><div class="mn">FaisalSialkoti</div><div class="mon on"></div></div>
+      <div class="mr"><div class="mav" style="background:#0a1a14;color:#1FA06B">HB</div><div class="mn">HamzaButt_LHR</div><div class="mon on"></div></div>
+      <div class="mr"><div class="mav" style="background:#200a0a;color:#E24B4A">MQ</div><div class="mn">MuhammadQasim</div><div class="mon off"></div></div>
+    </div>
+    <div class="rules-card">
+      <h4>Community rules</h4>
+      <div class="ri"><div class="rn">1</div><div>NIC verification required — one account per CNIC</div></div>
+      <div class="ri"><div class="rn">2</div><div>No fake listings or price manipulation</div></div>
+      <div class="ri"><div class="rn">3</div><div>Urdu, Roman Urdu and English all welcome</div></div>
+      <div class="ri"><div class="rn">4</div><div>No personal attacks of any kind</div></div>
+      <div class="ri"><div class="rn">5</div><div>Community names must be unique — no duplicates</div></div>
+    </div>
+  </aside>
+</div>
+
+<!-- NIC MODAL -->
+<div class="overlay" id="nicOverlay" onclick="closeBg(event,'nicOverlay')">
+<div class="modal mwrap">
+  <button class="mclose" onclick="closeModal('nicOverlay')">✕</button>
+  <div class="nic-steps">
+    <div class="nstep active" id="ns1"><div class="nsdot">1</div><div class="nslabel">Details</div></div>
+    <div class="nstep" id="ns2"><div class="nsdot">2</div><div class="nslabel">Upload</div></div>
+    <div class="nstep" id="ns3"><div class="nsdot">3</div><div class="nslabel">Review</div></div>
+    <div class="nstep" id="ns4"><div class="nsdot">4</div><div class="nslabel">Done</div></div>
+  </div>
+  <div id="nStep1">
+    <div class="modal-title">Verify your identity</div>
+    <div class="modal-sub">One-time NIC verification. Keeps the community fraud-proof. Your CNIC is stored only as a one-way hash.</div>
+    <div class="info-box">🛡️ Your full CNIC number is never stored. We save only a cryptographic hash. The uploaded image is deleted after manual review.</div>
+    <div class="field"><label>Full name (as on CNIC)</label><input type="text" id="nic-name" placeholder="Muhammad Ali Khan"></div>
+    <div class="field"><label>CNIC number</label><input type="text" id="nic-num" placeholder="XXXXX-XXXXXXX-X" maxlength="15" oninput="fmtCNIC(this)"></div>
+    <div class="field"><label>Phone number</label><input type="text" id="nic-phone" placeholder="+92 3XX XXXXXXX"></div>
+    <div class="field"><label>Username</label><input type="text" id="nic-uname" placeholder="e.g. Karachi_Petrolhead (unique)"></div>
+    <button class="mbtn" onclick="nicNext(1)">Continue →</button>
+  </div>
+  <div id="nStep2" style="display:none">
+    <div class="modal-title">Upload your CNIC</div>
+    <div class="modal-sub">Upload a clear photo of the front of your CNIC card. Used only for manual verification, deleted within 48 hours.</div>
+    <div class="upload-z" id="uploadZ" onclick="document.getElementById('nicFile').click()">
+      <div style="font-size:32px;margin-bottom:.5rem" id="upIcon">📷</div>
+      <div style="font-size:14px;color:var(--t2)" id="upText">Click to upload CNIC front</div>
+      <div style="font-size:12px;color:var(--t3);margin-top:.25rem" id="upHint">JPG or PNG · Max 5MB</div>
+      <input type="file" id="nicFile" accept="image/*" style="display:none" onchange="handleFile(this)">
+    </div>
+    <div class="warn-box">⚠️ All four corners of the card must be visible and text readable.</div>
+    <button class="mbtn" id="upBtn" onclick="nicNext(2)" disabled>Continue →</button>
+    <button class="mbtn-g" onclick="nicBack(2)">← Back</button>
+  </div>
+  <div id="nStep3" style="display:none">
+    <div class="modal-title">Confirm & submit</div>
+    <div class="modal-sub">Our team will manually approve your account within 2–4 hours.</div>
+    <div style="background:var(--bg3);border:1px solid var(--b);border-radius:10px;padding:1rem;margin-bottom:1rem">
+      <div style="display:flex;justify-content:space-between;padding:.4rem 0;border-bottom:1px solid var(--b);font-size:13px"><span style="color:var(--t2)">Name</span><span id="rev-name" style="color:var(--t);font-weight:500"></span></div>
+      <div style="display:flex;justify-content:space-between;padding:.4rem 0;border-bottom:1px solid var(--b);font-size:13px"><span style="color:var(--t2)">CNIC</span><span id="rev-cnic" style="color:var(--t);font-weight:500"></span></div>
+      <div style="display:flex;justify-content:space-between;padding:.4rem 0;border-bottom:1px solid var(--b);font-size:13px"><span style="color:var(--t2)">Username</span><span id="rev-uname" style="color:var(--acc);font-weight:500"></span></div>
+      <div style="display:flex;justify-content:space-between;padding:.4rem 0;font-size:13px"><span style="color:var(--t2)">Phone</span><span id="rev-phone" style="color:var(--t);font-weight:500"></span></div>
+    </div>
+    <div class="info-box">By submitting, you agree one CNIC can only be linked to one PakWheelIQ account.</div>
+    <button class="mbtn" onclick="nicSubmit()">Submit for verification →</button>
+    <button class="mbtn-g" onclick="nicBack(3)">← Back</button>
+  </div>
+  <div id="nStep4" style="display:none;text-align:center;padding:1rem 0">
+    <div style="font-size:56px;margin-bottom:1rem">✅</div>
+    <div class="modal-title" style="text-align:center">Submitted!</div>
+    <div class="modal-sub" style="text-align:center;max-width:340px;margin:0 auto 1.5rem">Your NIC has been submitted for manual review. Approved within 2–4 hours. For this demo, you're approved instantly.</div>
+    <div class="success-box">Our team reviews every submission personally — this is what makes communities trustworthy.</div>
+    <button class="mbtn" onclick="approveNow()">Access community now →</button>
+  </div>
+</div>
+</div>
+
+<!-- CREATE COMMUNITY MODAL -->
+<div class="overlay" id="createOverlay" onclick="closeBg(event,'createOverlay')">
+<div class="modal mwrap">
+  <button class="mclose" onclick="closeModal('createOverlay')">✕</button>
+  <div class="modal-title">Create a community</div>
+  <div class="modal-sub">All new communities require team approval. Names must be unique platform-wide — duplicates rejected at the database level.</div>
+  <div class="field"><label>Community name</label><input type="text" id="comm-name" placeholder="e.g. Peshawar Civic Owners" maxlength="60" oninput="updateSlug(this)"></div>
+  <div class="char-c"><span id="nameCC">0</span>/60</div>
+  <div class="slug-p">URL: pakwheeliq.com/c/<span id="slugPrev">your-community-name</span></div>
+  <div class="field"><label>Description</label><textarea id="comm-desc" placeholder="What's this community about?" maxlength="200"></textarea></div>
+  <div class="field"><label>Category</label></div>
+  <div class="catg" id="catGrid">
+    <button class="catb" onclick="selCat(this,'buy-sell')">💰 Buy & Sell</button>
+    <button class="catb" onclick="selCat(this,'track')">🏁 Track & Racing</button>
+    <button class="catb" onclick="selCat(this,'mods')">🔧 Mods & Builds</button>
+    <button class="catb" onclick="selCat(this,'owners')">🚗 Owners Club</button>
+    <button class="catb" onclick="selCat(this,'ev')">⚡ EV</button>
+    <button class="catb" onclick="selCat(this,'general')">💬 General</button>
+  </div>
+  <div class="field"><label>City / Region</label><select id="comm-city"><option value="">Select city or nationwide</option><option>Nationwide</option><option>Karachi</option><option>Lahore</option><option>Islamabad</option><option>Rawalpindi</option><option>Faisalabad</option><option>Multan</option><option>Peshawar</option><option>Quetta</option></select></div>
+  <div class="warn-box">⚠️ Community names are unique platform-wide. Be specific — "Karachi Suzuki Swift Owners 2019-2024" beats "Swift Fans".</div>
+  <button class="mbtn" onclick="submitComm()">Submit for approval →</button>
+  <button class="mbtn-g" onclick="closeModal('createOverlay')">Cancel</button>
+</div>
+</div>
+
+<script src="pakwheeliq-app.js"></script>
+<script>
+let fileUploaded=false, selectedCat='', nicStepN=1;
+
+APP.init('community');
+window.PWIQ_openNIC=openNIC;
+
+// Check if already verified on load
+function checkVerified(){
+  if(APP.isVerified()){showChat();}else{showGate();}
+}
+checkVerified();
+APP.onChange(()=>{if(APP.isVerified()&&document.getElementById('gateView').style.display!=='none')showChat();});
+
+function openCh(e,icon,name,desc,online){
+  document.querySelectorAll('.si').forEach(el=>el.classList.remove('on'));
+  e.currentTarget.classList.add('on');
+  document.getElementById('chIcon').textContent=icon;
+  document.getElementById('chName').textContent=name;
+  document.getElementById('chDesc').textContent=desc;
+  document.getElementById('onlineCount').textContent=online+' online';
+  if(APP.isVerified())showChat();else showGate();
+}
+function showGate(){document.getElementById('gateView').style.display='';document.getElementById('chatView').style.display='none';}
+function showChat(){document.getElementById('gateView').style.display='none';const cv=document.getElementById('chatView');cv.style.display='flex';setTimeout(()=>{const m=document.getElementById('msgs');m.scrollTop=m.scrollHeight;},50);}
+
+function handleKey(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMsg();}}
+function autoResize(el){el.style.height='auto';el.style.height=Math.min(el.scrollHeight,120)+'px';}
+function injectAI(){const i=document.getElementById('msgInp');i.value='@AI ';i.focus();}
+
+function sendMsg(){
+  if(!APP.isVerified()){openNIC();return;}
+  const inp=document.getElementById('msgInp');
+  const text=inp.value.trim();
+  if(!text)return;
+  const uname=APP.getUsername()||'You';
+  const initials=uname.slice(0,2).toUpperCase();
+  appendMsg(uname,text,'var(--abg)','var(--acc)',initials,true);
+  inp.value='';inp.style.height='auto';
+  if(text.toLowerCase().startsWith('@ai')||text.toLowerCase().startsWith('ask ai')){
+    const query=text.replace(/^@ai\s*/i,'').replace(/^ask ai\s*/i,'');
+    if(APP.getCredits()<=0){APP.toast('No AI credits left — buy a chat pack','red');setTimeout(()=>{window.location.href='pakwheeliq-credits.html';},1200);return;}
+    showTyping('PakWheelIQ AI is typing');
+    setTimeout(()=>callAI(query),1400+Math.random()*600);
+  }
+}
+
+function appendMsg(user,text,bg,tc,initials,isYou){
+  const msgs=document.getElementById('msgs');
+  const div=document.createElement('div');
+  div.className='msg'+(user==='PakWheelIQ AI'?' ai':isYou?' you':'');
+  const time=new Date().toLocaleTimeString('en-PK',{hour:'2-digit',minute:'2-digit'});
+  const vtick=(!isYou&&user!=='PakWheelIQ AI')?'<span class="m-vtick">✓ Verified</span>':'';
+  div.innerHTML=`<div class="m-av" style="background:${bg};color:${tc};${user==='PakWheelIQ AI'?'font-size:16px':'font-weight:600;font-size:13px'}">${initials}</div><div class="m-body"><div class="m-head"><span class="m-user">${user}</span>${vtick}<span class="m-time">${time}</span></div><div class="m-text">${text}</div></div>`;
+  msgs.appendChild(div);msgs.scrollTop=msgs.scrollHeight;
+}
+function showTyping(who){document.getElementById('typi').innerHTML=`<span style="color:var(--acc);font-weight:500">${who}</span> <span class="tdots"><span></span><span></span><span></span></span>`;}
+function clearTyping(){document.getElementById('typi').innerHTML='';}
+
+async function callAI(query){
+  if(!query){clearTyping();appendMsg('PakWheelIQ AI','What would you like to know about the Pakistani car market? Ask me anything — prices, comparisons, maintenance, negotiation tips.','var(--abg)','var(--acc)','🤖',false);return;}
+  APP.spendCredit('chat');
+  try{
+    const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,messages:[{role:'user',content:`You are PakWheelIQ AI in a verified Pakistani car community chat. Answer concisely (2-4 sentences max). Be direct and opinionated — Pakistani car buyers value straight talk. Include specific PKR figures and city-specific advice when relevant. Question: "${query}"`}]})});
+    const data=await res.json();
+    const reply=data.content?.filter(b=>b.type==='text').map(b=>b.text).join('')||'Unable to respond right now.';
+    clearTyping();
+    appendMsg('PakWheelIQ AI',reply,'var(--abg)','var(--acc)','🤖',false);
+  }catch(e){clearTyping();appendMsg('PakWheelIQ AI','AI temporarily unavailable. Ask the community directly!','var(--abg)','var(--acc)','🤖',false);}
+}
+
+// NIC
+function openNIC(){openModal('nicOverlay');}
+function showNicStep(n){
+  nicStepN=n;
+  [1,2,3,4].forEach(i=>{
+    document.getElementById('nStep'+i).style.display=i===n?'':'none';
+    const s=document.getElementById('ns'+i);
+    s.className='nstep'+(i<n?' done':i===n?' active':'');
+  });
+}
+function nicNext(step){
+  if(step===1){
+    const name=document.getElementById('nic-name').value.trim();
+    const cnic=document.getElementById('nic-num').value.trim();
+    const phone=document.getElementById('nic-phone').value.trim();
+    const uname=document.getElementById('nic-uname').value.trim();
+    if(!name||!cnic||!phone||!uname){APP.toast('Please fill in all fields','red');return;}
+    if(cnic.replace(/[^0-9]/g,'').length!==13){APP.toast('CNIC must be 13 digits','red');return;}
+    showNicStep(2);
+  }else if(step===2){
+    if(!fileUploaded){APP.toast('Please upload your CNIC image','red');return;}
+    const raw=document.getElementById('nic-num').value.replace(/[^0-9]/g,'');
+    document.getElementById('rev-name').textContent=document.getElementById('nic-name').value;
+    document.getElementById('rev-cnic').textContent=raw.substring(0,5)+'-'+raw.substring(5,12)+'-'+raw.substring(12)+' (hashed)';
+    document.getElementById('rev-uname').textContent=document.getElementById('nic-uname').value;
+    document.getElementById('rev-phone').textContent=document.getElementById('nic-phone').value;
+    showNicStep(3);
+  }
+}
+function nicBack(step){if(step===2)showNicStep(1);else if(step===3)showNicStep(2);}
+function nicSubmit(){showNicStep(4);}
+function approveNow(){
+  const uname=document.getElementById('nic-uname').value.trim()||'Petrolhead';
+  APP.setVerified(uname);
+  closeModal('nicOverlay');
+  showChat();
+  APP.toast('✅ Welcome '+uname+'! You\'re now verified.','green');
+}
+function fmtCNIC(inp){let v=inp.value.replace(/[^0-9]/g,'');if(v.length>5)v=v.substring(0,5)+'-'+v.substring(5);if(v.length>13)v=v.substring(0,13)+'-'+v.substring(13);inp.value=v.substring(0,15);}
+function handleFile(inp){if(inp.files&&inp.files[0]){fileUploaded=true;document.getElementById('uploadZ').classList.add('has');document.getElementById('upIcon').textContent='✅';document.getElementById('upText').textContent=inp.files[0].name;document.getElementById('upHint').textContent=(inp.files[0].size/1024).toFixed(0)+' KB · Ready';document.getElementById('upBtn').disabled=false;}}
+
+// Create community
+function openCreate(){
+  if(!APP.isVerified()){APP.toast('Verify your NIC first to create a community','red');openNIC();return;}
+  openModal('createOverlay');
+}
+function updateSlug(inp){
+  document.getElementById('nameCC').textContent=inp.value.length;
+  const slug=inp.value.toLowerCase().trim().replace(/[^a-z0-9\s-]/g,'').replace(/\s+/g,'-').replace(/-+/g,'-').substring(0,60);
+  document.getElementById('slugPrev').textContent=slug||'your-community-name';
+}
+function selCat(btn,cat){document.querySelectorAll('.catb').forEach(b=>b.classList.remove('on'));btn.classList.add('on');selectedCat=cat;}
+function submitComm(){
+  const name=document.getElementById('comm-name').value.trim();
+  const desc=document.getElementById('comm-desc').value.trim();
+  const city=document.getElementById('comm-city').value;
+  if(!name){APP.toast('Please enter a community name','red');return;}
+  if(!desc){APP.toast('Please add a description','red');return;}
+  if(!selectedCat){APP.toast('Please select a category','red');return;}
+  if(!city){APP.toast('Please select a city','red');return;}
+  closeModal('createOverlay');
+  const myList=document.getElementById('myCommsList');
+  myList.innerHTML=`<a class="si" onclick="APP.toast('Community pending approval')"><div class="si-icon">🏗️</div><div class="si-name">${name}</div><div class="si-badge">Pending</div></a>`;
+  APP.toast('🏁 "'+name+'" submitted for team approval!','green');
+}
+
+function openModal(id){document.getElementById(id).classList.add('show');document.body.style.overflow='hidden';}
+function closeModal(id){document.getElementById(id).classList.remove('show');document.body.style.overflow='';}
+function closeBg(e,id){if(e.target===document.getElementById(id))closeModal(id);}
+function onVerificationChanged(){ verified=PWApp.State.verified(); if(verified) showChat(); }
+function onAuthChanged(){ verified=PWApp.State.verified(); if(verified) showChat(); }
+</script>
+<script src="pakwheeliq-app.js"></script>
+<script>PWApp.init("community");</script>
+</body>
+</html>

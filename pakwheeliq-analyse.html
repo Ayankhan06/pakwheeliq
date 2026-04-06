@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>AI Analyser — PakWheelIQ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{--bg:#090909;--bg2:#0F0F10;--bg3:#141415;--bg4:#1A1A1B;--acc:#E8920A;--b:rgba(255,255,255,.08);--bacc:rgba(232,146,10,.3);--t:#F0EFE9;--t2:#7A7870;--t3:#4A4945;--green:#1FA06B;--gbg:rgba(31,160,107,.12);--rbg:rgba(226,75,74,.1);--red:#E24B4A;--abg:rgba(232,146,10,.1)}
+    html{scroll-behavior:smooth}
+    body{background:var(--bg);color:var(--t);font-family:'DM Sans',sans-serif;font-size:16px;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+    ::-webkit-scrollbar{width:3px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--acc);border-radius:2px}
+    .page{max-width:1100px;margin:0 auto;padding:96px 2rem 5rem}
+    .eyebrow{font-size:11px;font-weight:500;color:var(--acc);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.5rem}
+    .page-title{font-family:'Syne',sans-serif;font-size:clamp(28px,5vw,52px);font-weight:800;letter-spacing:-.03em;line-height:1.05;margin-bottom:.6rem}
+    .page-title em{font-style:normal;color:var(--acc)}
+    .page-sub{font-size:15px;color:var(--t2);max-width:520px;line-height:1.7;margin-bottom:2.5rem}
+    /* credit bar */
+    .cbar{display:flex;align-items:center;justify-content:space-between;background:var(--bg3);border:1px solid var(--b);border-radius:10px;padding:.7rem 1rem;margin-bottom:1.5rem}
+    .cbar-left{display:flex;align-items:center;gap:10px}
+    .cdot{width:8px;height:8px;background:var(--acc);border-radius:50%;animation:blink 2s ease infinite;flex-shrink:0}
+    @keyframes blink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.7)}}
+    .cbar-text{font-size:13px;color:var(--t2)}
+    .cbar-text strong{color:var(--t);font-weight:500}
+    .cbar-badge{background:var(--abg);border:1px solid var(--bacc);color:var(--acc);font-size:12px;font-weight:500;padding:3px 10px;border-radius:100px;text-decoration:none;transition:all .2s}
+    .cbar-badge:hover{background:rgba(232,146,10,.18)}
+    .cbar-badge.empty{background:var(--rbg);border-color:rgba(226,75,74,.3);color:#F09595}
+    /* mode */
+    .mode-toggle{display:flex;gap:10px;margin-bottom:2.5rem;flex-wrap:wrap}
+    .mb{display:flex;align-items:center;gap:10px;padding:14px 20px;border-radius:12px;border:1px solid var(--b);background:var(--bg2);cursor:pointer;transition:all .25s;flex:1;min-width:220px}
+    .mb.on{border-color:var(--bacc);background:var(--abg)}
+    .mb:hover:not(.on){border-color:rgba(255,255,255,.14);background:var(--bg3)}
+    .mb-icon{width:38px;height:38px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:18px;background:var(--bg3);flex-shrink:0;transition:background .25s}
+    .mb.on .mb-icon{background:rgba(232,146,10,.15)}
+    .mb-name{font-family:'Syne',sans-serif;font-size:15px;font-weight:600;color:var(--t)}
+    .mb-desc{font-size:12px;color:var(--t2);margin-top:2px}
+    /* form */
+    .fcard{background:var(--bg2);border:1px solid var(--b);border-radius:16px;padding:2rem;margin-bottom:16px}
+    .fcard-title{font-family:'Syne',sans-serif;font-size:16px;font-weight:600;color:var(--t);margin-bottom:1.25rem;display:flex;align-items:center;gap:8px}
+    .fg3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .fg2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .field{display:flex;flex-direction:column;gap:6px}
+    .field label{font-size:12px;font-weight:500;color:var(--t2);text-transform:uppercase;letter-spacing:.05em}
+    .field input,.field select{background:var(--bg3);border:1px solid var(--b);border-radius:8px;padding:10px 14px;color:var(--t);font-family:'DM Sans',sans-serif;font-size:14px;outline:none;transition:border-color .2s}
+    .field input:focus,.field select:focus{border-color:var(--bacc)}
+    .field input::placeholder{color:var(--t3)}
+    .field select option{background:#1a1a1b}
+    .divider-line{display:flex;align-items:center;gap:16px;margin:1rem 0}
+    .divider-line::before,.divider-line::after{content:'';flex:1;height:1px;background:var(--b)}
+    .divider-line span{font-size:12px;color:var(--t3);white-space:nowrap}
+    /* compare cols */
+    .compare-cols{display:grid;grid-template-columns:1fr 32px 1fr;gap:0;align-items:start;margin-bottom:16px}
+    .vs-div{display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:52px;gap:8px}
+    .vs-pill{width:32px;height:32px;background:var(--bg3);border:1px solid var(--bacc);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:var(--acc)}
+    .vs-line{width:1px;height:60px;background:var(--b)}
+    /* submit */
+    .sub-btn{width:100%;padding:15px;background:var(--acc);color:#090909;border:none;border-radius:10px;font-family:'Syne',sans-serif;font-size:16px;font-weight:700;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:10px;letter-spacing:-.01em}
+    .sub-btn:hover:not(:disabled){background:#FF9F1A;transform:translateY(-2px);box-shadow:0 10px 28px rgba(232,146,10,.35)}
+    .sub-btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+    /* error */
+    .err-box{background:var(--rbg);border:1px solid rgba(226,75,74,.25);border-radius:12px;padding:1rem 1.25rem;font-size:14px;color:#F09595;display:none;margin-top:12px}
+    .err-box.show{display:block}
+    /* loading */
+    .loading-box{background:var(--bg2);border:1px solid var(--b);border-radius:16px;padding:3rem 2rem;text-align:center;display:none;margin-top:16px}
+    .loading-box.show{display:block}
+    .spinner{width:44px;height:44px;border:2px solid var(--b);border-top-color:var(--acc);border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 1.25rem}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .loading-title{font-family:'Syne',sans-serif;font-size:18px;font-weight:600;color:var(--t);margin-bottom:.35rem}
+    .ls-list{display:flex;flex-direction:column;gap:8px;max-width:300px;margin:1.25rem auto 0}
+    .ls{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--t3);text-align:left;transition:color .4s}
+    .ls.done{color:var(--green)}.ls.active{color:var(--t)}
+    .ls-dot{width:6px;height:6px;border-radius:50%;background:currentColor;flex-shrink:0}
+    /* result */
+    .result{display:none;margin-top:16px}
+    .result.show{display:block}
+    .rhead{display:flex;align-items:center;gap:14px;margin-bottom:1.5rem;padding:1.25rem 1.5rem;background:var(--bg2);border:1px solid var(--b);border-radius:14px;flex-wrap:wrap}
+    .rcar{font-family:'Syne',sans-serif;font-size:20px;font-weight:700;color:var(--t);letter-spacing:-.01em}
+    .rprice{font-family:'Syne',sans-serif;font-size:17px;color:var(--acc);font-weight:600}
+    .rloc{font-size:13px;color:var(--t2);margin-top:2px}
+    /* score ring */
+    .srw{margin-left:auto;text-align:center;flex-shrink:0}
+    .sr{position:relative;width:72px;height:72px}
+    .sr svg{transform:rotate(-90deg)}
+    .sr-num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--t)}
+    .sr-label{font-size:11px;color:var(--t2);margin-top:3px;letter-spacing:.04em;text-transform:uppercase}
+    /* verdict */
+    .verdict{padding:1rem 1.25rem;border-radius:12px;margin-bottom:1.5rem;font-size:14px;line-height:1.65}
+    .verdict.good{background:var(--gbg);border:1px solid rgba(31,160,107,.25);color:#5DCAA5}
+    .verdict.warn{background:var(--abg);border:1px solid var(--bacc);color:#EF9F27}
+    .verdict.bad{background:var(--rbg);border:1px solid rgba(226,75,74,.25);color:#F09595}
+    /* pros/cons */
+    .pc-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px}
+    .pcc{background:var(--bg2);border:1px solid var(--b);border-radius:14px;padding:1.25rem}
+    .pcc.pros{border-left:3px solid var(--green)}.pcc.cons{border-left:3px solid var(--red)}
+    .pc-head{font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.07em;margin-bottom:.85rem}
+    .pcc.pros .pc-head{color:#5DCAA5}.pcc.cons .pc-head{color:#F09595}
+    .pcl{list-style:none;display:flex;flex-direction:column;gap:8px}
+    .pcl li{font-size:13px;color:var(--t2);display:flex;gap:9px;align-items:flex-start;line-height:1.55}
+    .pcc.pros .pcl li::before{content:'✓';color:var(--green);font-size:11px;flex-shrink:0;margin-top:2px}
+    .pcc.cons .pcl li::before{content:'✗';color:var(--red);font-size:11px;flex-shrink:0;margin-top:2px}
+    /* alternative */
+    .alt{background:var(--bg2);border:1px solid var(--bacc);border-radius:14px;padding:1.25rem 1.5rem;margin-bottom:16px;display:flex;align-items:flex-start;gap:14px}
+    .alt-icon{width:42px;height:42px;border-radius:10px;background:var(--abg);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+    .alt-label{font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.07em;color:var(--acc);margin-bottom:3px}
+    .alt-name{font-family:'Syne',sans-serif;font-size:17px;font-weight:700;color:var(--t);margin-bottom:.3rem}
+    .alt-reason{font-size:13px;color:var(--t2);line-height:1.6}
+    /* compare result */
+    .cmp-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px}
+    .cmp-c{background:var(--bg2);border:1px solid var(--b);border-radius:14px;padding:1.5rem;position:relative;transition:border-color .3s}
+    .cmp-c.winner{border-color:var(--green)}
+    .w-tag{position:absolute;top:-1px;right:16px;background:var(--green);color:#fff;font-size:10px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:3px 10px;border-radius:0 0 7px 7px}
+    .cmp-name{font-family:'Syne',sans-serif;font-size:16px;font-weight:700;color:var(--t);margin-bottom:.25rem}
+    .cmp-price{font-size:22px;font-family:'Syne',sans-serif;font-weight:700;color:var(--acc);margin-bottom:.75rem}
+    .cmp-bar-wrap{flex:1;height:6px;background:var(--bg3);border-radius:100px;overflow:hidden}
+    .cmp-bar{height:100%;border-radius:100px;transition:width 1.2s cubic-bezier(.4,0,.2,1)}
+    .cmp-score-row{display:flex;align-items:center;gap:10px;margin-bottom:.75rem}
+    .cmp-score-label{font-size:13px;font-weight:500;color:var(--t);min-width:32px;text-align:right}
+    .cmp-pros{font-size:12px;color:var(--t2);line-height:1.7}
+    .verdict-box{background:var(--bg2);border:1px solid var(--bacc);border-radius:14px;padding:1.5rem;margin-bottom:16px}
+    .vb-label{font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.07em;color:var(--acc);margin-bottom:.6rem}
+    .vb-text{font-size:15px;color:var(--t);line-height:1.7}
+    /* reset */
+    .reset-btn{width:100%;padding:12px;background:transparent;border:1px solid var(--b);border-radius:10px;color:var(--t2);font-family:'DM Sans',sans-serif;font-size:14px;cursor:pointer;transition:all .2s;margin-top:8px}
+    .reset-btn:hover{border-color:rgba(255,255,255,.2);color:var(--t)}
+    @media(max-width:768px){.fg3{grid-template-columns:1fr 1fr}.compare-cols{grid-template-columns:1fr}.vs-div{flex-direction:row;padding:0;margin:.5rem 0}.vs-line{width:60px;height:1px}.pc-grid,.cmp-grid{grid-template-columns:1fr}.rhead{flex-direction:column;align-items:flex-start}.srw{margin-left:0}}
+    @media(max-width:500px){.fg3,.fg2{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<nav id="main-nav"></nav>
+
+<div class="page">
+  <div class="eyebrow">AI Tools</div>
+  <h1 class="page-title" id="pageTitle">Analyse <em>any car</em><br>in Pakistan</h1>
+  <p class="page-sub" id="pageSub">Enter any car's details for a full AI-powered breakdown — pros, cons, market value score and a better alternative suggestion.</p>
+
+  <!-- CREDIT BAR -->
+  <div class="cbar">
+    <div class="cbar-left">
+      <div class="cdot"></div>
+      <div class="cbar-text">You have <strong id="creditDisplay">3</strong> credits remaining</div>
+    </div>
+    <a href="pakwheeliq-credits.html" class="cbar-badge" id="cbarBadge">Free tier · Top up →</a>
+  </div>
+
+  <!-- MODE -->
+  <div class="mode-toggle">
+    <button class="mb on" id="mbA" onclick="setMode('analyse')">
+      <div class="mb-icon">🧠</div>
+      <div><div class="mb-name">Analyse a Car</div><div class="mb-desc">Pros, cons, score 1–10, better alternative</div></div>
+    </button>
+    <button class="mb" id="mbC" onclick="setMode('compare')">
+      <div class="mb-icon">⚖️</div>
+      <div><div class="mb-name">Compare Two Cars</div><div class="mb-desc">Head-to-head verdict for Pakistani buyers</div></div>
+    </button>
+  </div>
+
+  <!-- ANALYSE FORM -->
+  <div id="analyseForm">
+    <div class="fcard">
+      <div class="fcard-title">🚗 Car details</div>
+      <div class="fg3">
+        <div class="field"><label>Make</label><select id="a-make"><option value="">Select make</option><option>Toyota</option><option>Honda</option><option>Suzuki</option><option>Kia</option><option>Hyundai</option><option>Changan</option><option>MG</option><option>DFSK</option><option>Proton</option><option>Mitsubishi</option><option>Nissan</option><option>Daihatsu</option></select></div>
+        <div class="field"><label>Model</label><input id="a-model" type="text" placeholder="e.g. Corolla, Civic, Alto…"></div>
+        <div class="field"><label>Variant / Trim</label><input id="a-variant" type="text" placeholder="e.g. GLi, Oriel, VXL"></div>
+        <div class="field"><label>Year</label><select id="a-year"><option value="">Year</option><option>2024</option><option>2023</option><option>2022</option><option>2021</option><option>2020</option><option>2019</option><option>2018</option><option>2017</option><option>2016</option><option>2015</option><option>2014</option><option>2013</option><option>2012</option><option>2011</option><option>2010</option></select></div>
+        <div class="field"><label>Mileage (km)</label><input id="a-mileage" type="number" placeholder="e.g. 45000"></div>
+        <div class="field"><label>Transmission</label><select id="a-trans"><option value="">Select</option><option>Automatic</option><option>Manual</option><option>CVT</option><option>AGS</option></select></div>
+      </div>
+      <div class="divider-line"><span>Pricing & location</span></div>
+      <div class="fg2">
+        <div class="field"><label>Asking price (PKR)</label><input id="a-price" type="text" placeholder="e.g. 3500000"></div>
+        <div class="field"><label>City</label><select id="a-city"><option value="">Select city</option><option>Karachi</option><option>Lahore</option><option>Islamabad</option><option>Rawalpindi</option><option>Faisalabad</option><option>Multan</option><option>Peshawar</option><option>Quetta</option><option>Hyderabad</option><option>Sialkot</option><option>Other</option></select></div>
+      </div>
+      <div class="divider-line"><span>Optional notes</span></div>
+      <div class="field"><label>Additional details</label><input id="a-notes" type="text" placeholder="e.g. first owner, no accidents, full service history at dealer"></div>
+    </div>
+  </div>
+
+  <!-- COMPARE FORM -->
+  <div id="compareForm" style="display:none">
+    <div class="compare-cols">
+      <div class="fcard" style="margin-bottom:0">
+        <div class="fcard-title">🚗 Car A</div>
+        <div class="field" style="margin-bottom:12px"><label>Make</label><select id="c1-make"><option value="">Make</option><option>Toyota</option><option>Honda</option><option>Suzuki</option><option>Kia</option><option>Hyundai</option><option>Changan</option><option>MG</option><option>Mitsubishi</option><option>Nissan</option></select></div>
+        <div class="field" style="margin-bottom:12px"><label>Model</label><input id="c1-model" type="text" placeholder="e.g. Corolla GLi 1.3"></div>
+        <div class="field" style="margin-bottom:12px"><label>Year</label><select id="c1-year"><option value="">Year</option><option>2024</option><option>2023</option><option>2022</option><option>2021</option><option>2020</option><option>2019</option><option>2018</option><option>2017</option><option>2016</option><option>2015</option></select></div>
+        <div class="field" style="margin-bottom:12px"><label>Mileage (km)</label><input id="c1-mileage" type="number" placeholder="e.g. 45000"></div>
+        <div class="field" style="margin-bottom:12px"><label>Transmission</label><select id="c1-trans"><option value="">Select</option><option>Automatic</option><option>Manual</option><option>CVT</option><option>AGS</option></select></div>
+        <div class="field"><label>Asking price (PKR)</label><input id="c1-price" type="text" placeholder="e.g. 3500000"></div>
+      </div>
+      <div class="vs-div"><div class="vs-line"></div><div class="vs-pill">VS</div><div class="vs-line"></div></div>
+      <div class="fcard" style="margin-bottom:0">
+        <div class="fcard-title">🚘 Car B</div>
+        <div class="field" style="margin-bottom:12px"><label>Make</label><select id="c2-make"><option value="">Make</option><option>Toyota</option><option>Honda</option><option>Suzuki</option><option>Kia</option><option>Hyundai</option><option>Changan</option><option>MG</option><option>Mitsubishi</option><option>Nissan</option></select></div>
+        <div class="field" style="margin-bottom:12px"><label>Model</label><input id="c2-model" type="text" placeholder="e.g. Honda City Aspire"></div>
+        <div class="field" style="margin-bottom:12px"><label>Year</label><select id="c2-year"><option value="">Year</option><option>2024</option><option>2023</option><option>2022</option><option>2021</option><option>2020</option><option>2019</option><option>2018</option><option>2017</option><option>2016</option><option>2015</option></select></div>
+        <div class="field" style="margin-bottom:12px"><label>Mileage (km)</label><input id="c2-mileage" type="number" placeholder="e.g. 32000"></div>
+        <div class="field" style="margin-bottom:12px"><label>Transmission</label><select id="c2-trans"><option value="">Select</option><option>Automatic</option><option>Manual</option><option>CVT</option><option>AGS</option></select></div>
+        <div class="field"><label>Asking price (PKR)</label><input id="c2-price" type="text" placeholder="e.g. 4900000"></div>
+      </div>
+    </div>
+    <div class="fcard" style="margin-top:14px">
+      <div class="fcard-title">📍 Common details</div>
+      <div class="fg2">
+        <div class="field"><label>City / Market</label><select id="c-city"><option value="">Select city</option><option>Karachi</option><option>Lahore</option><option>Islamabad</option><option>Rawalpindi</option><option>Faisalabad</option><option>Multan</option><option>Peshawar</option><option>Other</option></select></div>
+        <div class="field"><label>Primary use</label><select id="c-use"><option value="">Select</option><option>Daily commute</option><option>Family car</option><option>Long drives / highway</option><option>City driving only</option><option>Resale investment</option></select></div>
+      </div>
+    </div>
+  </div>
+
+  <button class="sub-btn" id="submitBtn" onclick="runAnalysis()">
+    <span id="submitText">🧠 Analyse this car — 1 credit</span>
+  </button>
+  <div class="err-box" id="errBox"></div>
+
+  <!-- LOADING -->
+  <div class="loading-box" id="loadingBox">
+    <div class="spinner"></div>
+    <div class="loading-title" id="loadTitle">Analysing with AI…</div>
+    <div style="font-size:13px;color:var(--t2);margin-top:.3rem">Checking Pakistani market data</div>
+    <div class="ls-list">
+      <div class="ls active" id="ls1"><div class="ls-dot"></div>Parsing car details</div>
+      <div class="ls" id="ls2"><div class="ls-dot"></div>Fetching market trends</div>
+      <div class="ls" id="ls3"><div class="ls-dot"></div>Running AI analysis</div>
+      <div class="ls" id="ls4"><div class="ls-dot"></div>Generating verdict</div>
+    </div>
+  </div>
+
+  <!-- ANALYSE RESULT -->
+  <div class="result" id="analyseResult">
+    <div class="rhead">
+      <div><div class="rcar" id="r-car"></div><div class="rprice" id="r-price"></div><div class="rloc" id="r-loc"></div></div>
+      <div class="srw">
+        <div class="sr">
+          <svg width="72" height="72" viewBox="0 0 72 72"><circle cx="36" cy="36" r="30" fill="none" stroke="var(--bg3)" stroke-width="6"/><circle id="scoreCircle" cx="36" cy="36" r="30" fill="none" stroke="var(--acc)" stroke-width="6" stroke-linecap="round" stroke-dasharray="188.5" stroke-dashoffset="188.5" style="transition:stroke-dashoffset 1.2s cubic-bezier(.4,0,.2,1),stroke .3s"/></svg>
+          <div class="sr-num" id="r-score">—</div>
+        </div>
+        <div class="sr-label">Value score</div>
+      </div>
+    </div>
+    <div class="verdict" id="r-verdict"></div>
+    <div class="pc-grid">
+      <div class="pcc pros"><div class="pc-head">✅ Pros</div><ul class="pcl" id="r-pros"></ul></div>
+      <div class="pcc cons"><div class="pc-head">❌ Cons</div><ul class="pcl" id="r-cons"></ul></div>
+    </div>
+    <div class="alt">
+      <div class="alt-icon">💡</div>
+      <div><div class="alt-label">Better alternative</div><div class="alt-name" id="r-alt-name"></div><div class="alt-reason" id="r-alt-reason"></div></div>
+    </div>
+    <button class="reset-btn" onclick="resetAll()">← Analyse another car</button>
+  </div>
+
+  <!-- COMPARE RESULT -->
+  <div class="result" id="compareResult">
+    <div class="cmp-grid">
+      <div class="cmp-c" id="cmpA">
+        <div class="cmp-name" id="crA-name"></div><div class="cmp-price" id="crA-price"></div>
+        <div class="cmp-score-row"><div class="cmp-bar-wrap"><div class="cmp-bar" id="crA-bar" style="width:0%;background:var(--acc)"></div></div><div class="cmp-score-label" id="crA-score">—</div></div>
+        <div class="cmp-pros" id="crA-pros"></div>
+      </div>
+      <div class="cmp-c" id="cmpB">
+        <div class="cmp-name" id="crB-name"></div><div class="cmp-price" id="crB-price"></div>
+        <div class="cmp-score-row"><div class="cmp-bar-wrap"><div class="cmp-bar" id="crB-bar" style="width:0%;background:var(--green)"></div></div><div class="cmp-score-label" id="crB-score">—</div></div>
+        <div class="cmp-pros" id="crB-pros"></div>
+      </div>
+    </div>
+    <div class="verdict-box"><div class="vb-label">🏆 AI Verdict</div><div class="vb-text" id="cr-verdict"></div></div>
+    <button class="reset-btn" onclick="resetAll()">← Compare different cars</button>
+  </div>
+</div>
+
+<script src="pakwheeliq-app.js"></script>
+<script>
+let mode='analyse';
+APP.init('analyse');
+syncCreditDisplay();
+APP.onChange(syncCreditDisplay);
+
+function syncCreditDisplay(){
+  const c=APP.getCredits();
+  document.getElementById('creditDisplay').textContent=c;
+  const badge=document.getElementById('cbarBadge');
+  if(c<=0){badge.textContent='No credits — Top up →';badge.className='cbar-badge empty';}
+  else{badge.textContent='Free tier · Top up →';badge.className='cbar-badge';}
+}
+
+// prefill from landing page
+const prefill=sessionStorage.getItem('pwiq_prefill');
+if(prefill){
+  try{
+    const p=JSON.parse(prefill);
+    sessionStorage.removeItem('pwiq_prefill');
+    setTimeout(()=>{
+      if(p.make){const s=document.getElementById('a-make');[...s.options].forEach(o=>{if(o.value===p.make||o.text===p.make)o.selected=true;});}
+      if(p.model)document.getElementById('a-model').value=p.model;
+      if(p.variant)document.getElementById('a-variant').value=p.variant;
+      if(p.year){const s=document.getElementById('a-year');[...s.options].forEach(o=>{if(o.value===p.year||o.text===p.year)o.selected=true;});}
+      if(p.mileage)document.getElementById('a-mileage').value=p.mileage;
+      if(p.trans){const s=document.getElementById('a-trans');[...s.options].forEach(o=>{if(o.text===p.trans)o.selected=true;});}
+      if(p.price)document.getElementById('a-price').value=p.price;
+      if(p.city){const s=document.getElementById('a-city');[...s.options].forEach(o=>{if(o.text===p.city)o.selected=true;});}
+      APP.toast('✓ Car pre-filled from Deal Explorer');
+    },300);
+  }catch{}
+}
+
+function setMode(m){
+  mode=m;const isA=m==='analyse';
+  document.getElementById('analyseForm').style.display=isA?'':'none';
+  document.getElementById('compareForm').style.display=isA?'none':'';
+  document.getElementById('mbA').classList.toggle('on',isA);
+  document.getElementById('mbC').classList.toggle('on',!isA);
+  document.getElementById('submitText').textContent=isA?'🧠 Analyse this car — 1 credit':'⚖️ Compare these cars — 1 credit';
+  document.getElementById('pageTitle').innerHTML=isA?'Analyse <em>any car</em><br>in Pakistan':'Compare <em>two cars</em><br>head-to-head';
+  document.getElementById('pageSub').textContent=isA?"Enter any car's details for a full AI-powered breakdown — pros, cons, market value score and a better alternative suggestion.":"Enter both cars' details. AI runs parallel analysis and delivers a definitive verdict on which is better value for a Pakistani buyer.";
+  resetAll();
+}
+
+function v(id){return document.getElementById(id).value.trim();}
+function showErr(msg){const e=document.getElementById('errBox');e.textContent='⚠️ '+msg;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),5000);}
+
+function runAnalysis(){
+  if(APP.getCredits()<=0){APP.toast('No credits left — buy a pack first','red');setTimeout(()=>{window.location.href='pakwheeliq-credits.html';},1200);return;}
+  const err=mode==='analyse'?validateA():validateC();
+  if(err){showErr(err);return;}
+  document.getElementById('submitBtn').disabled=true;
+  document.getElementById('analyseResult').classList.remove('show');
+  document.getElementById('compareResult').classList.remove('show');
+  document.getElementById('errBox').classList.remove('show');
+  document.getElementById('loadingBox').classList.add('show');
+  animateSteps();
+  if(mode==='analyse')doAnalyse();else doCompare();
+}
+
+function validateA(){
+  if(!v('a-make'))return'Please select a car make.';
+  if(!v('a-model'))return'Please enter the car model.';
+  if(!v('a-year'))return'Please select the model year.';
+  if(!v('a-price'))return'Please enter the asking price.';
+  if(!v('a-city'))return'Please select a city.';
+  return null;
+}
+function validateC(){
+  if(!v('c1-make')||!v('c1-model')||!v('c1-year')||!v('c1-price'))return'Please complete all required fields for Car A.';
+  if(!v('c2-make')||!v('c2-model')||!v('c2-year')||!v('c2-price'))return'Please complete all required fields for Car B.';
+  if(!v('c-city'))return'Please select a city / market.';
+  return null;
+}
+
+function animateSteps(){
+  let i=0;const ids=['ls1','ls2','ls3','ls4'];
+  ids.forEach(id=>{const el=document.getElementById(id);el.className='ls';});
+  const tick=()=>{if(i>0){document.getElementById(ids[i-1]).className='ls done';}if(i<ids.length){document.getElementById(ids[i]).className='ls active';i++;setTimeout(tick,900+Math.random()*400);}};
+  tick();
+}
+
+function fmtP(p){const n=parseInt(String(p).replace(/[^0-9]/g,''));if(isNaN(n))return p;if(n>=10000000)return'Rs. '+(n/10000000).toFixed(2)+' Cr';if(n>=100000)return'Rs. '+(n/100000).toFixed(1)+'L';return'Rs. '+n.toLocaleString();}
+
+async function callClaude(prompt){
+  const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,messages:[{role:'user',content:prompt}]})});
+  if(!res.ok)throw new Error('API error '+res.status);
+  const d=await res.json();
+  return d.content.filter(b=>b.type==='text').map(b=>b.text).join('');
+}
+function parseJSON(raw){const c=raw.replace(/```json|```/g,'').trim();return JSON.parse(c.slice(c.indexOf('{'),c.lastIndexOf('}')+1));}
+
+async function doAnalyse(){
+  const make=v('a-make'),model=v('a-model'),variant=v('a-variant'),year=v('a-year'),mileage=v('a-mileage'),trans=v('a-trans'),price=v('a-price'),city=v('a-city'),notes=v('a-notes');
+  try{
+    const raw=await callClaude(`You are a senior Pakistani automotive market analyst. A user wants to evaluate a car purchase.\nCar: ${make} ${model} ${variant}, Year: ${year}, Mileage: ${mileage||'?'}km, Trans: ${trans||'?'}, Price: PKR ${price}, City: ${city}, Notes: ${notes||'none'}\nAnalyse specifically for the Pakistani used car market 2024-2025. Consider PKR pricing, mileage norms, local issues, spare parts availability, resale value in Pakistan.\nRespond ONLY with valid JSON:\n{"score":<1-10>,"deal_tag":"great_deal|fair|overpriced","verdict":"<2-3 sentences for Pakistani buyer>","pros":["p1","p2","p3","p4"],"cons":["c1","c2","c3"],"alternative":{"name":"<Make Model Variant Year>","reason":"<2 sentences why better value in Pakistan>"}}`);
+    const data=parseJSON(raw);
+    APP.spendCredit('analyse');
+    syncCreditDisplay();
+    document.getElementById('loadingBox').classList.remove('show');
+    renderA(data,make,model,variant,year,price,city);
+  }catch(e){
+    document.getElementById('loadingBox').classList.remove('show');
+    document.getElementById('submitBtn').disabled=false;
+    showErr('AI analysis failed: '+e.message);
+  }
+}
+
+function renderA(d,make,model,variant,year,price,city){
+  document.getElementById('r-car').textContent=`${make} ${model} ${variant} ${year}`.trim();
+  document.getElementById('r-price').textContent=fmtP(price);
+  document.getElementById('r-loc').textContent='📍 '+city;
+  const score=Math.min(10,Math.max(1,d.score));
+  document.getElementById('r-score').textContent=score;
+  setTimeout(()=>{
+    const circ=document.getElementById('scoreCircle');
+    circ.style.strokeDashoffset=188.5-(188.5*score/10);
+    circ.style.stroke=score>=8?'var(--green)':score>=5?'var(--acc)':'var(--red)';
+  },100);
+  const vb=document.getElementById('r-verdict');
+  vb.textContent=d.verdict;
+  vb.className='verdict '+(d.deal_tag==='great_deal'?'good':d.deal_tag==='overpriced'?'bad':'warn');
+  const pl=document.getElementById('r-pros');pl.innerHTML='';(d.pros||[]).forEach(p=>{const li=document.createElement('li');li.textContent=p;pl.appendChild(li);});
+  const cl=document.getElementById('r-cons');cl.innerHTML='';(d.cons||[]).forEach(c=>{const li=document.createElement('li');li.textContent=c;cl.appendChild(li);});
+  document.getElementById('r-alt-name').textContent=d.alternative?.name||'—';
+  document.getElementById('r-alt-reason').textContent=d.alternative?.reason||'';
+  document.getElementById('analyseResult').classList.add('show');
+  document.getElementById('submitBtn').disabled=false;
+  document.getElementById('analyseResult').scrollIntoView({behavior:'smooth',block:'start'});
+  APP.toast('✓ Analysis complete — 1 credit used');
+}
+
+async function doCompare(){
+  const cars=[
+    {l:'A',make:v('c1-make'),model:v('c1-model'),year:v('c1-year'),mileage:v('c1-mileage'),trans:v('c1-trans'),price:v('c1-price')},
+    {l:'B',make:v('c2-make'),model:v('c2-model'),year:v('c2-year'),mileage:v('c2-mileage'),trans:v('c2-trans'),price:v('c2-price')}
+  ];
+  const city=v('c-city'),use=v('c-use')||'general use';
+  try{
+    const raw=await callClaude(`Pakistani automotive market analyst. Compare these two cars for a Pakistani buyer.\nCar A: ${cars[0].make} ${cars[0].model} ${cars[0].year}, ${cars[0].mileage||'?'}km, ${cars[0].trans||'?'}, PKR ${cars[0].price}\nCar B: ${cars[1].make} ${cars[1].model} ${cars[1].year}, ${cars[1].mileage||'?'}km, ${cars[1].trans||'?'}, PKR ${cars[1].price}\nCity: ${city}, Use: ${use}\nRespond ONLY with valid JSON:\n{"score_A":<1-10>,"score_B":<1-10>,"winner":"A|B","summary_A":"bullet1\\nbullet2","summary_B":"bullet1\\nbullet2","verdict":"<3-4 direct sentences naming winner, why, for Pakistani buyer in ${city}>"}`);
+    const data=parseJSON(raw);
+    APP.spendCredit('compare');
+    syncCreditDisplay();
+    document.getElementById('loadingBox').classList.remove('show');
+    renderC(data,cars);
+  }catch(e){
+    document.getElementById('loadingBox').classList.remove('show');
+    document.getElementById('submitBtn').disabled=false;
+    showErr('AI comparison failed: '+e.message);
+  }
+}
+
+function renderC(d,cars){
+  ['A','B'].forEach((l,i)=>{
+    const c=cars[i];
+    document.getElementById(`cr${l}-name`).textContent=`${c.make} ${c.model} ${c.year}`.trim();
+    document.getElementById(`cr${l}-price`).textContent=fmtP(c.price);
+    const sc=Math.min(10,Math.max(1,d[`score_${l}`]||5));
+    document.getElementById(`cr${l}-score`).textContent=sc+'/10';
+    const isW=d.winner===l;
+    document.getElementById(`cmp${l}`).classList.toggle('winner',isW);
+    if(isW){const t=document.createElement('div');t.className='w-tag';t.textContent='🏆 Better value';document.getElementById(`cmp${l}`).prepend(t);}
+    document.getElementById(`cr${l}-pros`).innerHTML=(d[`summary_${l}`]||'').split('\n').map(s=>s.trim()).filter(Boolean).map(s=>'• '+s).join('<br>');
+    setTimeout(()=>{document.getElementById(`cr${l}-bar`).style.width=(sc*10)+'%';},200);
+  });
+  document.getElementById('cr-verdict').textContent=d.verdict;
+  document.getElementById('compareResult').classList.add('show');
+  document.getElementById('submitBtn').disabled=false;
+  document.getElementById('compareResult').scrollIntoView({behavior:'smooth',block:'start'});
+  APP.toast('✓ Comparison complete — 1 credit used');
+}
+
+function resetAll(){
+  document.getElementById('analyseResult').classList.remove('show');
+  document.getElementById('compareResult').classList.remove('show');
+  document.getElementById('loadingBox').classList.remove('show');
+  document.getElementById('errBox').classList.remove('show');
+  document.getElementById('submitBtn').disabled=false;
+  document.getElementById('scoreCircle').style.strokeDashoffset='188.5';
+  document.getElementById('r-score').textContent='—';
+  document.querySelectorAll('.w-tag').forEach(t=>t.remove());
+  document.getElementById('cmpA').classList.remove('winner');
+  document.getElementById('cmpB').classList.remove('winner');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function onCreditsChanged(){ credits=PWApp.State.credits(); const el=document.getElementById("creditCount"); if(el) el.textContent=credits; }
+</script>
+<script src="pakwheeliq-app.js"></script>
+<script>PWApp.init("analyse");</script>
+</body>
+</html>
